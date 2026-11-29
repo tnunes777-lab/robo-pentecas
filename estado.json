@@ -11,7 +11,10 @@
   "rss:4d7c19761d9d": 1795960832.6139011,
   "rss:a2a06c9ebfb9": 1795962608.7331269,
   "rss:41a720a4151b": 1795964410.666301,
-  "rss:7a46068cc949": 1795964423.5165086
+  "rss:7a46068cc949": 1795964423.5165086,
+  "rss:1e45fc45683a": 1795966209.8302546,
+  "rss:cdc4b1b4a3f5": 1795966210.6623042,
+  "tg:profdanuzioneto/45635": 1795966211.4303973
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -25,7 +28,8 @@
   "PT descarta negociar anistia a envolvidos nos atos de 8 de janeiro",
   "Presidente do PT afirma que anistia a golpistas é inegociável",
   "Crise na metalurgia pode criar cidades-zumbi na Ucrânia",
-  "Padilha diz que permanência no Ministério da Saúde depende de Lula"
+  "Padilha diz que permanência no Ministério da Saúde depende de Lula",
+  "Alemanha admite falta de recursos para manter atual padrão de vida"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -38,7 +42,7 @@
    "feed": 0
   },
   "2026-11-29": {
-   "stories": 7,
+   "stories": 8,
    "feed": 3
   }
  }

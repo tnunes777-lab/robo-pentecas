@@ -25,7 +25,8 @@
   "rss:aaccc47680f9": 1795977010.7151718,
   "tg:profdanuzioneto/45643": 1795977043.3905044,
   "rss:13da1f0692fa": 1795982408.3165364,
-  "rss:8b885015d881": 1795986009.510129
+  "rss:8b885015d881": 1795986009.510129,
+  "rss:291812bb7df3": 1795989609.3824492
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -51,7 +52,8 @@
   "Irmãs gêmeas enfrentam o corredor da morte no Irã após tortura",
   "Especialistas criam grupo de emergência após boatos sobre quebra da criptografia RSA",
   "Espanha registra comparecimento recorde em eleições gerais antecipadas",
-  "Fachin avalia como inadequada consulta a presidente do STF para novas indicações"
+  "Fachin avalia como inadequada consulta a presidente do STF para novas indicações",
+  "Relatório aponta os dez maiores riscos para os investimentos globais em 2027"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -60,7 +62,8 @@
   "2026-11-29-13",
   "2026-11-29-15",
   "2026-11-29-17",
-  "2026-11-29-18"
+  "2026-11-29-18",
+  "2026-11-29-19"
  ],
  "dias": {
   "2026-11-28": {
@@ -69,7 +72,7 @@
   },
   "2026-11-29": {
    "stories": 15,
-   "feed": 7
+   "feed": 8
   }
  }
 }

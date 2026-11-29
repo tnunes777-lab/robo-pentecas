@@ -216,11 +216,17 @@ Leia a notícia abaixo e responda SÓ um JSON com:
 - "fonte": veículo citado no texto (ex.: "Folha", "Reuters") ou "" se não houver
 Notícia:
 \"\"\"{item['texto'][:1500]}\"\"\""""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_KEY}"
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}
-    r = requests.post(url, json=body, timeout=60)
-    r.raise_for_status()
+    ultimo = None
+    for modelo in ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_KEY}"
+        r = requests.post(url, json=body, timeout=60)
+        if r.status_code == 200:
+            break
+        ultimo = f"{modelo}: {r.status_code} {r.text[:150]}"
+    else:
+        raise RuntimeError(ultimo)
     txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
     d = json.loads(txt)
     if item.get("categoria_fixa") and d.get("categoria") != "descartar":
@@ -491,21 +497,36 @@ def candidatos(st, itens, categoria=None, origem=None):
 
 
 def preparar(st, lista, categoria=None, max_tentativas=6):
-    """Classifica até achar uma notícia válida e inédita."""
-    for i in lista[:max_tentativas]:
-        n = classificar(i)
-        st["postados"][i["id"]] = time.time()  # marca para não reprocessar
-        if n.get("categoria") not in CATS:
-            log("Descartada:", i["texto"][:60])
-            continue
+    """Escolhe uma notícia válida e inédita. O filtro rápido roda em todas;
+    o Gemini (se houver chave) só reescreve a escolhida, para gastar pouco."""
+    tentativas = 0
+    for i in lista:
+        if tentativas >= max_tentativas:
+            break
+        n = classificar_simples(i)
         if categoria and n["categoria"] != categoria:
-            st["postados"].pop(i["id"], None)  # pode servir para outro horário
             continue
+        tentativas += 1
+        st["postados"][i["id"]] = time.time()  # não reprocessar
         if any(parecido(n["titulo"], t) for t in st["titulos"]):
             log("Repetida:", n["titulo"][:60])
             continue
+        if GEMINI_KEY:
+            try:
+                g = classificar_gemini(i)
+                if g.get("categoria") == "descartar":
+                    log("Gemini descartou:", n["titulo"][:60])
+                    continue
+                if g.get("categoria") in CATS and (not categoria or g["categoria"] == categoria):
+                    n["categoria"] = g["categoria"]
+                n["titulo"] = (g.get("titulo") or n["titulo"]).strip()
+                n["resumo"] = (g.get("resumo") or "").strip()
+                n["impacto"] = g.get("impacto", n["impacto"])
+                if any(parecido(n["titulo"], t) for t in st["titulos"]):
+                    continue
+            except Exception as e:
+                log("Gemini falhou, usando texto original:", e)
         n["id"] = i["id"]
-        n["canal_nome"] = "Prof. Danuzio Neto" if i["canal"] == "profdanuzioneto" else i["canal"]
         return n
     return None
 
@@ -518,6 +539,17 @@ def legenda(n):
 
 
 # ---------------------------------------------------------------- rodada
+
+def max_stories_hoje():
+    """Na primeira semana posta menos, para o Instagram se acostumar com a conta."""
+    try:
+        inicio = datetime.fromisoformat(CFG["data_inicio"]).date()
+        if (datetime.now(TZ).date() - inicio).days < 7:
+            return CFG["stories_primeira_semana"]
+    except Exception:
+        pass
+    return CFG["max_stories_por_dia"]
+
 
 def rodada(teste=False):
     st = carregar_estado()
@@ -581,7 +613,7 @@ def rodada(teste=False):
     no_horario = h >= CFG["stories_inicio_hora"] or h < CFG["stories_fim_hora"] or (CFG["stories_fim_hora"] == 0 and h == 0 and agora.minute < 45)
     if not no_horario:
         log("Fora do horário dos stories")
-    elif dia["stories"] >= CFG["max_stories_por_dia"] or usados >= limite:
+    elif dia["stories"] >= max_stories_hoje() or usados >= limite:
         log("Limite do dia atingido, sem story")
     else:
         lista = candidatos(st, itens, origem="telegram")

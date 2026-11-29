@@ -23,7 +23,8 @@
   "rss:93258dd18066": 1795975209.8675654,
   "rss:e5bcc41ebec3": 1795975220.4877725,
   "rss:aaccc47680f9": 1795977010.7151718,
-  "tg:profdanuzioneto/45643": 1795977043.3905044
+  "tg:profdanuzioneto/45643": 1795977043.3905044,
+  "rss:13da1f0692fa": 1795982408.3165364
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -47,14 +48,16 @@
   "Igreja brasileira liberta famílias escravizadas no Paquistão",
   "Inmet emite alerta de chuvas intensas e risco de alagamentos em 11 estados",
   "Irmãs gêmeas enfrentam o corredor da morte no Irã após tortura",
-  "Especialistas criam grupo de emergência após boatos sobre quebra da criptografia RSA"
+  "Especialistas criam grupo de emergência após boatos sobre quebra da criptografia RSA",
+  "Espanha registra comparecimento recorde em eleições gerais antecipadas"
  ],
  "feed_horas": [
   "2026-11-29-10",
   "2026-11-29-11",
   "2026-11-29-12",
   "2026-11-29-13",
-  "2026-11-29-15"
+  "2026-11-29-15",
+  "2026-11-29-17"
  ],
  "dias": {
   "2026-11-28": {
@@ -63,7 +66,7 @@
   },
   "2026-11-29": {
    "stories": 15,
-   "feed": 5
+   "feed": 6
   }
  }
 }

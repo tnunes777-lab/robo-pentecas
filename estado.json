@@ -22,7 +22,8 @@
   "rss:6695862a4fce": 1795973409.300889,
   "rss:93258dd18066": 1795975209.8675654,
   "rss:e5bcc41ebec3": 1795975220.4877725,
-  "rss:aaccc47680f9": 1795977010.7151718
+  "rss:aaccc47680f9": 1795977010.7151718,
+  "tg:profdanuzioneto/45643": 1795977043.3905044
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -45,7 +46,8 @@
   "Pluxee cancela cartões virtuais no Brasil após invasão",
   "Igreja brasileira liberta famílias escravizadas no Paquistão",
   "Inmet emite alerta de chuvas intensas e risco de alagamentos em 11 estados",
-  "Irmãs gêmeas enfrentam o corredor da morte no Irã após tortura"
+  "Irmãs gêmeas enfrentam o corredor da morte no Irã após tortura",
+  "Especialistas criam grupo de emergência após boatos sobre quebra da criptografia RSA"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -60,7 +62,7 @@
    "feed": 0
   },
   "2026-11-29": {
-   "stories": 14,
+   "stories": 15,
    "feed": 5
   }
  }

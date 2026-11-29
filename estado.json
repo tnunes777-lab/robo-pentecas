@@ -8,7 +8,8 @@
   "rss:ac1c201b22e2": 1795958186.5323753,
   "rss:d8e59a962197": 1795959010.1421227,
   "rss:f164d9fc90dc": 1795960811.9862077,
-  "rss:4d7c19761d9d": 1795960832.6139011
+  "rss:4d7c19761d9d": 1795960832.6139011,
+  "rss:a2a06c9ebfb9": 1795962608.7331269
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -19,7 +20,8 @@
   "Primeiro-ministro da Espanha convoca voto em massa para conter avanço da direita",
   "Associação de Alzheimer rebate fala de Lula sobre Fernando Henrique Cardoso",
   "STF julga Lei da Dosimetria e pode beneficiar condenados por crimes graves",
-  "PT descarta negociar anistia a envolvidos nos atos de 8 de janeiro"
+  "PT descarta negociar anistia a envolvidos nos atos de 8 de janeiro",
+  "Presidente do PT afirma que anistia a golpistas é inegociável"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -31,7 +33,7 @@
    "feed": 0
   },
   "2026-11-29": {
-   "stories": 5,
+   "stories": 6,
    "feed": 2
   }
  }

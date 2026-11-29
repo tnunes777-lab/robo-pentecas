@@ -1,0 +1,48 @@
+name: Robo Pentecas
+
+on:
+  schedule:
+    # horários em UTC: 09:00–03:30 UTC = 6h00 às 0h30 no horário de Brasília
+    - cron: "0,30 9-23 * * *"
+    - cron: "0,30 0-3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robo-pentecas
+  cancel-in-progress: false
+
+jobs:
+  rodada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar
+        run: pip install -q -r requirements.txt
+
+      - name: Configurar git
+        run: |
+          git config user.name "robo-pentecas"
+          git config user.email "robo-pentecas@users.noreply.github.com"
+
+      - name: Rodar o robô
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python robo.py
+
+      - name: Salvar estado
+        if: always()
+        run: |
+          git add -A estado.json cards || true
+          git commit -q -m "estado" || exit 0
+          git pull -q --rebase || true
+          git push -q || true

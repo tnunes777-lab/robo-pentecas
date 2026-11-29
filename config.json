@@ -36,6 +36,28 @@
   "data_inicio": "2026-11-28",
   "stories_primeira_semana": 15,
   "rss_noticias": [
-    "https://noticiabrasil.net.br/export/rss2/archive/index.xml"
+    {
+      "url": "https://noticiabrasil.net.br/export/rss2/archive/index.xml",
+      "fonte": ""
+    },
+    {
+      "url": "https://g1.globo.com/rss/g1/mundo/",
+      "fonte": "g1",
+      "categoria": "geopolitica"
+    },
+    {
+      "url": "https://g1.globo.com/rss/g1/politica/",
+      "fonte": "g1",
+      "categoria": "politica"
+    },
+    {
+      "url": "https://g1.globo.com/rss/g1/tecnologia/",
+      "fonte": "g1",
+      "categoria": "tecnologia"
+    },
+    {
+      "url": "https://www.infomoney.com.br/feed/",
+      "fonte": "InfoMoney"
+    }
   ]
 }

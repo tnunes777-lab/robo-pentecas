@@ -111,7 +111,7 @@ def ler_telegram(canal):
     return itens
 
 
-def ler_rss(url, cristao=True):
+def ler_rss(url, cristao=True, fonte_exibir="", categoria=""):
     xml = requests.get(url, headers=UA, timeout=30).content
     raiz = ET.fromstring(xml)
     itens = []
@@ -123,6 +123,8 @@ def ler_rss(url, cristao=True):
         try:
             from email.utils import parsedate_to_datetime
             quando = parsedate_to_datetime(data)
+            if quando.tzinfo is None:
+                quando = quando.replace(tzinfo=TZ)
         except Exception:
             quando = datetime.now(timezone.utc)
         site = re.sub(r"^www\.", "", requests.utils.urlparse(url).netloc)
@@ -134,7 +136,8 @@ def ler_rss(url, cristao=True):
             "quando": quando,
             "canal": site,
             "origem": "rss" if cristao else "rss_noticia",
-            **({"categoria_fixa": "cristao"} if cristao else {}),
+            "fonte_exibir": fonte_exibir,
+            **({"categoria_fixa": "cristao"} if cristao else ({"categoria_fixa": categoria} if categoria else {})),
         })
     return itens
 
@@ -155,7 +158,7 @@ TECNO = ["inteligência artificial", " ia ", "i.a.", "hacker", "ciber", "iphone"
          "nvidia", "tesla", "musk", "x.com", "algoritmo", "dados", "internet", "5g", "cripto",
          "bitcoin", "drex", "moeda digital", "biometria", "reconhecimento facial", "spacex"]
 BRASIL = ["lula", "bolsonaro", "stf", "congresso", "senado", "câmara", "planalto", "pf ",
-          "polícia federal", "ministro", "ministério", "governo federal", "alcolumbre", "motta",
+          "polícia federal", "governo federal", "ministro do stf", "governo lula", "alcolumbre", "motta",
           "moraes", "gilmar", "pl ", "pt ", "tse", "brasília", "petrobras", "sus", "inss",
           "pé-de-meia", "valdemar", "tarcísio", "vorcaro", "estatais"]
 IMPACTO = ["guerra", "ataque", "míssil", "missil", "bombardeio", "mortos", "morte", "prende",
@@ -273,7 +276,8 @@ def caber(draw, texto, largura, max_linhas, tam_max, tam_min, peso="ExtraBold"):
     for tam in range(tam_max, tam_min - 1, -4):
         f = fonte(tam, peso)
         ls = quebrar(draw, texto, f, largura)
-        if len(ls) <= max_linhas:
+        cabe = all(draw.textlength(l, font=f) <= largura for l in ls)
+        if len(ls) <= max_linhas and cabe:
             return f, ls, tam
     f = fonte(tam_min, peso)
     ls = quebrar(draw, texto, f, largura)[:max_linhas]
@@ -384,6 +388,10 @@ def gerar_card(n, formato, destino):
         for l in lr:
             d.text((MX + 30, y), l, font=fr, fill=(200, 210, 230))
             y += int(tr * 1.35)
+    if n.get("fonte_exibir"):
+        ff = fonte(30, "SemiBold")
+        txt = "Fonte: " + n["fonte_exibir"]
+        d.text((W - MX - d.textlength(txt, font=ff), py + painel_h + 18), txt, font=ff, fill=(200, 210, 230))
     # 6) rodapé: faixa de assuntos + data + @
     fy = rod + 40
     d.rectangle([0, fy, W, fy + 64], fill=(*cor, 200))
@@ -476,9 +484,11 @@ def coletar():
             itens += ler_rss(u)
         except Exception as e:
             log("Erro lendo RSS", u, e)
-    for u in CFG.get("rss_noticias", []):
+    for f in CFG.get("rss_noticias", []):
+        u = f["url"] if isinstance(f, dict) else f
         try:
-            itens += ler_rss(u, cristao=False)
+            itens += ler_rss(u, cristao=False, fonte_exibir=(f.get("fonte", "") if isinstance(f, dict) else ""),
+                              categoria=(f.get("categoria", "") if isinstance(f, dict) else ""))
         except Exception as e:
             log("Erro lendo RSS", u, e)
     agora = datetime.now(timezone.utc)
@@ -532,13 +542,18 @@ def preparar(st, lista, categoria=None, max_tentativas=6):
             except Exception as e:
                 log("Gemini falhou, usando texto original:", e)
         n["id"] = i["id"]
+        n["fonte_exibir"] = i.get("fonte_exibir", "")
         return n
     return None
 
 
 def legenda(n):
     tags = CFG["hashtags"].get(n["categoria"], "")
-    partes = [n["titulo"], "", n.get("resumo", "")]
+    partes = [n["titulo"]]
+    if n.get("resumo"):
+        partes += ["", n["resumo"]]
+    if n.get("fonte_exibir"):
+        partes += ["", f"Fonte: {n['fonte_exibir']}"]
     partes += ["", "🙏 Acompanhe os sinais dos tempos com o Os Pentecas.", "", tags]
     return "\n".join(p for p in partes if p is not None).strip()
 

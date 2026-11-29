@@ -26,7 +26,8 @@
   "tg:profdanuzioneto/45643": 1795977043.3905044,
   "rss:13da1f0692fa": 1795982408.3165364,
   "rss:8b885015d881": 1795986009.510129,
-  "rss:291812bb7df3": 1795989609.3824492
+  "rss:291812bb7df3": 1795989609.3824492,
+  "rss:5ae7f39df69c": 1795993210.8820894
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -53,7 +54,8 @@
   "Especialistas criam grupo de emergência após boatos sobre quebra da criptografia RSA",
   "Espanha registra comparecimento recorde em eleições gerais antecipadas",
   "Fachin avalia como inadequada consulta a presidente do STF para novas indicações",
-  "Relatório aponta os dez maiores riscos para os investimentos globais em 2027"
+  "Relatório aponta os dez maiores riscos para os investimentos globais em 2027",
+  "Pastor salva mulher de afogamento durante pescaria nos Estados Unidos"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -63,7 +65,8 @@
   "2026-11-29-15",
   "2026-11-29-17",
   "2026-11-29-18",
-  "2026-11-29-19"
+  "2026-11-29-19",
+  "2026-11-29-20"
  ],
  "dias": {
   "2026-11-28": {
@@ -72,7 +75,7 @@
   },
   "2026-11-29": {
    "stories": 15,
-   "feed": 8
+   "feed": 9
   }
  }
 }

@@ -34,5 +34,8 @@
     "cristao": "#cristaos #igreja #evangelho #ospentecas"
   },
   "data_inicio": "2026-11-28",
-  "stories_primeira_semana": 15
+  "stories_primeira_semana": 15,
+  "rss_noticias": [
+    "https://noticiabrasil.net.br/export/rss2/archive/index.xml"
+  ]
 }

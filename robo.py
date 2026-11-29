@@ -111,7 +111,7 @@ def ler_telegram(canal):
     return itens
 
 
-def ler_rss(url):
+def ler_rss(url, cristao=True):
     xml = requests.get(url, headers=UA, timeout=30).content
     raiz = ET.fromstring(xml)
     itens = []
@@ -133,8 +133,8 @@ def ler_rss(url):
             "links": [link],
             "quando": quando,
             "canal": site,
-            "origem": "rss",
-            "categoria_fixa": "cristao",
+            "origem": "rss" if cristao else "rss_noticia",
+            **({"categoria_fixa": "cristao"} if cristao else {}),
         })
     return itens
 
@@ -148,7 +148,7 @@ PROPAGANDA = [
     "hotmart", "kiwify", "previsões para", "assine", "patrocin",
 ]
 ESPORTE = ["fórmula 1", "formula 1", " f1 ", "fia ", "futebol", "campeonato", "gol ", "copa do",
-           "brasileirão", "libertadores", "nba", "ufc", "tênis"]
+           "brasileirão", "libertadores", "nba", "ufc", "tênis", "hóquei", "olimpíada", "esporte"]
 TECNO = ["inteligência artificial", " ia ", "i.a.", "hacker", "ciber", "iphone", "apple", "google",
          "microsoft", "openai", "chatgpt", "telegram", "durov", "whatsapp", "meta ", "chip",
          "semicondutor", "data center", "robô", "satélite", "tecnologia", "app ", "aplicativo",
@@ -198,7 +198,7 @@ def classificar_simples(item):
         fonte = m.group(1).strip()
         titulo = titulo[: m.start()].strip()
     # no modo simples não copiamos o texto das matérias dos sites (só a manchete)
-    resumo = "" if item["origem"] == "rss" else " ".join(linhas[1:])[:220]
+    resumo = "" if item["origem"].startswith("rss") else " ".join(linhas[1:])[:220]
     if item["origem"] == "rss":
         fonte = item["canal"].replace("noticias.", "")
     return {"categoria": cat, "impacto": impacto, "titulo": titulo, "resumo": resumo, "fonte": fonte}
@@ -476,6 +476,11 @@ def coletar():
             itens += ler_rss(u)
         except Exception as e:
             log("Erro lendo RSS", u, e)
+    for u in CFG.get("rss_noticias", []):
+        try:
+            itens += ler_rss(u, cristao=False)
+        except Exception as e:
+            log("Erro lendo RSS", u, e)
     agora = datetime.now(timezone.utc)
     def recente(i):
         horas = 48 if i["origem"] == "rss" else 18
@@ -616,7 +621,7 @@ def rodada(teste=False):
     elif dia["stories"] >= max_stories_hoje() or usados >= limite:
         log("Limite do dia atingido, sem story")
     else:
-        lista = candidatos(st, itens, origem="telegram")
+        lista = [i for i in candidatos(st, itens) if i["origem"] in ("telegram", "rss_noticia")]
         n = preparar(st, lista)
         if n:
             caminho = CARDS / f"story_{agora:%Y%m%d_%H%M}.jpg"
@@ -637,5 +642,41 @@ def rodada(teste=False):
     salvar_estado(st)
 
 
+def salvar_no_git():
+    try:
+        subprocess.run(["git", "add", "-A", "estado.json", "cards"], check=False)
+        r = subprocess.run(["git", "commit", "-q", "-m", "estado"], check=False)
+        if r.returncode == 0:
+            subprocess.run(["git", "pull", "-q", "--rebase"], check=False)
+            subprocess.run(["git", "push", "-q"], check=False)
+    except Exception as e:
+        log("Erro salvando estado:", e)
+
+
+def continuo(minutos):
+    """Fica ligado por X minutos, fazendo uma rodada a cada meia hora (:00 e :30).
+    O GitHub costuma pular horários agendados; assim o robô não depende deles."""
+    fim = time.time() + minutos * 60
+    while True:
+        try:
+            rodada()
+        except SystemExit:
+            raise
+        except Exception as e:
+            log("Erro na rodada:", e)
+        salvar_no_git()
+        agora = datetime.now(TZ)
+        prox = agora.replace(second=0, microsecond=0) + timedelta(minutes=30 - agora.minute % 30)
+        espera = (prox - agora).total_seconds()
+        if time.time() + espera > fim:
+            log("Fim do turno, chamando o próximo")
+            break
+        log(f"Próxima rodada às {prox:%H:%M}")
+        time.sleep(espera)
+
+
 if __name__ == "__main__":
-    rodada(teste="--teste" in sys.argv)
+    if "--continuo" in sys.argv:
+        continuo(int(sys.argv[sys.argv.index("--continuo") + 1]))
+    else:
+        rodada(teste="--teste" in sys.argv)

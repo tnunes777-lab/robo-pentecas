@@ -5,7 +5,8 @@
   "tg:profdanuzioneto/45629": 1795943430.0064394,
   "tg:profdanuzioneto/45622": 1795957832.2562816,
   "rss:3145b288552f": 1795957902.9740713,
-  "rss:ac1c201b22e2": 1795958186.5323753
+  "rss:ac1c201b22e2": 1795958186.5323753,
+  "rss:d8e59a962197": 1795959010.1421227
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -13,7 +14,8 @@
   "Governo e Congresso articulam drible à Lei das Estatais para acomodar derrotados nas urnas",
   "Empresas de inteligência artificial estão guardando revelações “explosivas” que podem abalar a segurança de bancos e governos, segundo especialistas que falaram com o The Guardian.",
   "EUA propõem à Ucrânia garantias de segurança sem sentido, diz jornal",
-  "Primeiro-ministro da Espanha convoca voto em massa para conter avanço da direita"
+  "Primeiro-ministro da Espanha convoca voto em massa para conter avanço da direita",
+  "Associação de Alzheimer rebate fala de Lula sobre Fernando Henrique Cardoso"
  ],
  "feed_horas": [
   "2026-11-29-10"
@@ -24,7 +26,7 @@
    "feed": 0
   },
   "2026-11-29": {
-   "stories": 3,
+   "stories": 4,
    "feed": 1
   }
  }

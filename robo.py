@@ -219,15 +219,25 @@ Leia a notícia abaixo e responda SÓ um JSON com:
 - "fonte": veículo citado no texto (ex.: "Folha", "Reuters") ou "" se não houver
 Notícia:
 \"\"\"{item['texto'][:1500]}\"\"\""""
-    body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}
     ultimo = None
-    for modelo in ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"]:
+    r = None
+    tentativas = [
+        ("gemini-2.5-flash", {"thinkingConfig": {"thinkingBudget": 0}}),
+        ("gemini-flash-lite-latest", {}),
+        ("gemini-flash-latest", {}),
+    ]
+    for modelo, extra in tentativas:
+        body = {"contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4, **extra}}
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_KEY}"
-        r = requests.post(url, json=body, timeout=60)
+        try:
+            r = requests.post(url, json=body, timeout=30)
+        except Exception as e:
+            ultimo = f"{modelo}: {e.__class__.__name__}"
+            continue
         if r.status_code == 200:
             break
-        ultimo = f"{modelo}: {r.status_code} {r.text[:150]}"
+        ultimo = f"{modelo}: {r.status_code}"
     else:
         raise RuntimeError(ultimo)
     txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]

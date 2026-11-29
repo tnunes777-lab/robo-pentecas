@@ -9,7 +9,9 @@
   "rss:d8e59a962197": 1795959010.1421227,
   "rss:f164d9fc90dc": 1795960811.9862077,
   "rss:4d7c19761d9d": 1795960832.6139011,
-  "rss:a2a06c9ebfb9": 1795962608.7331269
+  "rss:a2a06c9ebfb9": 1795962608.7331269,
+  "rss:41a720a4151b": 1795964410.666301,
+  "rss:7a46068cc949": 1795964423.5165086
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -21,11 +23,14 @@
   "Associação de Alzheimer rebate fala de Lula sobre Fernando Henrique Cardoso",
   "STF julga Lei da Dosimetria e pode beneficiar condenados por crimes graves",
   "PT descarta negociar anistia a envolvidos nos atos de 8 de janeiro",
-  "Presidente do PT afirma que anistia a golpistas é inegociável"
+  "Presidente do PT afirma que anistia a golpistas é inegociável",
+  "Crise na metalurgia pode criar cidades-zumbi na Ucrânia",
+  "Padilha diz que permanência no Ministério da Saúde depende de Lula"
  ],
  "feed_horas": [
   "2026-11-29-10",
-  "2026-11-29-11"
+  "2026-11-29-11",
+  "2026-11-29-12"
  ],
  "dias": {
   "2026-11-28": {
@@ -33,8 +38,8 @@
    "feed": 0
   },
   "2026-11-29": {
-   "stories": 6,
-   "feed": 2
+   "stories": 7,
+   "feed": 3
   }
  }
 }

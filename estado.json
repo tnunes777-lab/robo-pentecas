@@ -14,7 +14,9 @@
   "rss:7a46068cc949": 1795964423.5165086,
   "rss:1e45fc45683a": 1795966209.8302546,
   "rss:cdc4b1b4a3f5": 1795966210.6623042,
-  "tg:profdanuzioneto/45635": 1795966211.4303973
+  "tg:profdanuzioneto/45635": 1795966211.4303973,
+  "rss:a95ff5a227ab": 1795968011.1527297,
+  "rss:d9a02b7aded3": 1795968021.8791773
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -29,12 +31,15 @@
   "Presidente do PT afirma que anistia a golpistas é inegociável",
   "Crise na metalurgia pode criar cidades-zumbi na Ucrânia",
   "Padilha diz que permanência no Ministério da Saúde depende de Lula",
-  "Alemanha admite falta de recursos para manter atual padrão de vida"
+  "Alemanha admite falta de recursos para manter atual padrão de vida",
+  "Meta testa Muse, novo agente de inteligência artificial",
+  "Opep+ deve manter produção de petróleo inalterada no início de 2027"
  ],
  "feed_horas": [
   "2026-11-29-10",
   "2026-11-29-11",
-  "2026-11-29-12"
+  "2026-11-29-12",
+  "2026-11-29-13"
  ],
  "dias": {
   "2026-11-28": {
@@ -42,8 +47,8 @@
    "feed": 0
   },
   "2026-11-29": {
-   "stories": 8,
-   "feed": 3
+   "stories": 9,
+   "feed": 4
   }
  }
 }

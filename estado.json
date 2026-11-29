@@ -17,7 +17,8 @@
   "tg:profdanuzioneto/45635": 1795966211.4303973,
   "rss:a95ff5a227ab": 1795968011.1527297,
   "rss:d9a02b7aded3": 1795968021.8791773,
-  "rss:addd406cb608": 1795969809.9472847
+  "rss:addd406cb608": 1795969809.9472847,
+  "rss:98eea6efceb8": 1795971610.5217767
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -35,7 +36,8 @@
   "Alemanha admite falta de recursos para manter atual padrão de vida",
   "Meta testa Muse, novo agente de inteligência artificial",
   "Opep+ deve manter produção de petróleo inalterada no início de 2027",
-  "Brics+ pode superar economias desenvolvidas até 2034, aponta estudo"
+  "Brics+ pode superar economias desenvolvidas até 2034, aponta estudo",
+  "Eisenkot descarta governo de unidade e avalia aliança contra Netanyahu"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -49,7 +51,7 @@
    "feed": 0
   },
   "2026-11-29": {
-   "stories": 10,
+   "stories": 11,
    "feed": 4
   }
  }

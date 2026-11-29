@@ -1,14 +1,16 @@
 name: Robo Pentecas
 
+# O robô fica ligado em turnos de ~5h30, fazendo uma rodada a cada 30 min.
+# No fim do turno ele chama o próximo sozinho. Os horários abaixo são só reserva,
+# caso a corrente pare (o GitHub costuma atrasar ou pular agendamentos).
 on:
   schedule:
-    # horários em UTC: 09:00–03:30 UTC = 6h00 às 0h30 no horário de Brasília
-    - cron: "0,30 9-23 * * *"
-    - cron: "0,30 0-3 * * *"
+    - cron: "15 */2 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: robo-pentecas
@@ -17,7 +19,7 @@ concurrency:
 jobs:
   rodada:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -37,12 +39,18 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python robo.py
+        run: python robo.py --continuo 325
 
       - name: Salvar estado
         if: always()
         run: |
           git add -A estado.json cards || true
-          git commit -q -m "estado" || exit 0
+          git commit -q -m "estado" || true
           git pull -q --rebase || true
           git push -q || true
+
+      - name: Chamar o próximo turno
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run robo.yml --ref main -R ${{ github.repository }}

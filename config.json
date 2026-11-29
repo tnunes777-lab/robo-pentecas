@@ -1,0 +1,36 @@
+{
+  "marca": "OS PENTECAS",
+  "instagram_id": "17841406296355993",
+  "fuso": "America/Sao_Paulo",
+  "canais_telegram": [
+    "profdanuzioneto"
+  ],
+  "rss_cristao": [
+    "https://noticias.gospelmais.com.br/feed",
+    "https://gospelprime.com.br/feed/"
+  ],
+  "stories_inicio_hora": 6,
+  "stories_fim_hora": 0,
+  "limite_seguro_por_dia": 48,
+  "max_stories_por_dia": 38,
+  "feed_horarios": {
+    "7": "geopolitica",
+    "8": "cristao",
+    "10": "tecnologia",
+    "11": "politica",
+    "12": "geopolitica",
+    "13": "tecnologia",
+    "15": "cristao",
+    "17": "geopolitica",
+    "18": "politica",
+    "19": "tecnologia",
+    "20": "cristao",
+    "21": "politica"
+  },
+  "hashtags": {
+    "geopolitica": "#geopolitica #noticias #mundo #ospentecas",
+    "tecnologia": "#tecnologia #inteligenciaartificial #noticias #ospentecas",
+    "politica": "#politica #brasil #noticias #ospentecas",
+    "cristao": "#cristaos #igreja #evangelho #ospentecas"
+  }
+}

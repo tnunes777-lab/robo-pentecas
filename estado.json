@@ -2,22 +2,28 @@
  "postados": {
   "tg:profdanuzioneto/45631": 1795915785.7090933,
   "tg:profdanuzioneto/45630": 1795916404.3430536,
-  "tg:profdanuzioneto/45629": 1795943430.0064394
+  "tg:profdanuzioneto/45629": 1795943430.0064394,
+  "tg:profdanuzioneto/45622": 1795957832.2562816,
+  "rss:3145b288552f": 1795957902.9740713
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
   "Polícia Federal prende ex-sócio de Daniel Vorcaro",
-  "Governo e Congresso articulam drible à Lei das Estatais para acomodar derrotados nas urnas"
+  "Governo e Congresso articulam drible à Lei das Estatais para acomodar derrotados nas urnas",
+  "Empresas de inteligência artificial estão guardando revelações “explosivas” que podem abalar a segurança de bancos e governos, segundo especialistas que falaram com o The Guardian.",
+  "EUA propõem à Ucrânia garantias de segurança sem sentido, diz jornal"
  ],
- "feed_horas": [],
+ "feed_horas": [
+  "2026-11-29-10"
+ ],
  "dias": {
   "2026-11-28": {
    "stories": 2,
    "feed": 0
   },
   "2026-11-29": {
-   "stories": 1,
-   "feed": 0
+   "stories": 2,
+   "feed": 1
   }
  }
 }

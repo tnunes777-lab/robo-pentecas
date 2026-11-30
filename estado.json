@@ -35,7 +35,8 @@
   "rss:b95c281810aa": 1796031009.263744,
   "rss:9f07d8892e77": 1796031044.8469555,
   "rss:39d83349cf93": 1796032806.3062408,
-  "rss:d8af359d1659": 1796032822.4866881
+  "rss:d8af359d1659": 1796032822.4866881,
+  "rss:2633bd6199a1": 1796034605.9101996
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -71,7 +72,8 @@
   "Ex-presidente filipino Rodrigo Duterte se declara inocente no TPI",
   "Surto de ebola no Congo deixa mais de 6 mil mortos",
   "Rússia atinge infraestrutura energética usada pelo Exército da Ucrânia",
-  "BTG cria fundo de até R$ 1,5 bi para crédito consignado do BRB"
+  "BTG cria fundo de até R$ 1,5 bi para crédito consignado do BRB",
+  "Axia vende fatia na ISA Energia e levanta R$ 2,1 bilhões"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -96,7 +98,7 @@
    "feed": 10
   },
   "2026-11-30": {
-   "stories": 6,
+   "stories": 7,
    "feed": 1
   }
  }

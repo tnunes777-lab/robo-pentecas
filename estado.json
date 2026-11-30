@@ -56,7 +56,8 @@
   "rss:0a62a7e6533b": 1796061609.2131505,
   "pa:b37948c8439a:feed": 1796065225.7261498,
   "rss:e4d1988a0319": 1796068808.6482596,
-  "rss:4a3cfe05a561": 1796072409.8660607
+  "rss:4a3cfe05a561": 1796072409.8660607,
+  "tg:profdanuzioneto/45677": 1796076010.0805411
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -109,7 +110,8 @@
   "China vai controlar exportação de robôs com pernas e articulações",
   "Promotoria militar de Israel pede pena de morte para palestino",
   "Estônia fecha fronteira com a Rússia após acusação de sabotagem",
-  "Lula parabeniza líder de centro-direita por vitória na Espanha"
+  "Lula parabeniza líder de centro-direita por vitória na Espanha",
+  "Anthropic descobre falha em criptografia quântica"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -130,7 +132,8 @@
   "2026-11-30-13",
   "2026-11-30-15",
   "2026-11-30-17",
-  "2026-11-30-18"
+  "2026-11-30-18",
+  "2026-11-30-19"
  ],
  "dias": {
   "2026-11-28": {
@@ -143,7 +146,7 @@
   },
   "2026-11-30": {
    "stories": 15,
-   "feed": 9
+   "feed": 10
   }
  },
  "pa_story": "2026-11-30",

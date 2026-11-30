@@ -53,7 +53,8 @@
   "rss:7642d660ddfd": 1796050808.2822638,
   "rss:4e95a6e02c23": 1796054411.02765,
   "pa:b37948c8439a:story": 1796058027.7965114,
-  "rss:0a62a7e6533b": 1796061609.2131505
+  "rss:0a62a7e6533b": 1796061609.2131505,
+  "pa:b37948c8439a:feed": 1796065225.7261498
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -139,5 +140,6 @@
    "feed": 7
   }
  },
- "pa_story": "2026-11-30"
+ "pa_story": "2026-11-30",
+ "pa_feed": "2026-11-30"
 }

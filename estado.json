@@ -33,7 +33,9 @@
   "rss:05a91f2aef6d": 1796009408.519482,
   "rss:6b798cacb161": 1796029209.0150278,
   "rss:b95c281810aa": 1796031009.263744,
-  "rss:9f07d8892e77": 1796031044.8469555
+  "rss:9f07d8892e77": 1796031044.8469555,
+  "rss:39d83349cf93": 1796032806.3062408,
+  "rss:d8af359d1659": 1796032822.4866881
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -67,7 +69,9 @@
   "Tornozeleira eletrônica foi usada por 26 mil agressores",
   "Trump celebra avanço da direita na Espanha e critica Pedro Sanchez",
   "Ex-presidente filipino Rodrigo Duterte se declara inocente no TPI",
-  "Surto de ebola no Congo deixa mais de 6 mil mortos"
+  "Surto de ebola no Congo deixa mais de 6 mil mortos",
+  "Rússia atinge infraestrutura energética usada pelo Exército da Ucrânia",
+  "BTG cria fundo de até R$ 1,5 bi para crédito consignado do BRB"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -79,7 +83,8 @@
   "2026-11-29-18",
   "2026-11-29-19",
   "2026-11-29-20",
-  "2026-11-29-21"
+  "2026-11-29-21",
+  "2026-11-30-07"
  ],
  "dias": {
   "2026-11-28": {
@@ -91,8 +96,8 @@
    "feed": 10
   },
   "2026-11-30": {
-   "stories": 5,
-   "feed": 0
+   "stories": 6,
+   "feed": 1
   }
  }
 }

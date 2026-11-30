@@ -45,7 +45,8 @@
   "rss:d06761031c8d": 1796040007.2048924,
   "rss:8658f29615c6": 1796041805.819587,
   "rss:f9a04437bf4c": 1796043606.9086366,
-  "rss:c1104bb5c435": 1796043622.5941188
+  "rss:c1104bb5c435": 1796043622.5941188,
+  "rss:f92a460e5ff9": 1796045406.0113966
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -89,7 +90,8 @@
   "Abertura dos mercados e índices futuros dos EUA nesta segunda",
   "Meta facilita denúncia de conteúdo ilegal na União Europeia",
   "Ibovespa Futuro sobe com repercussão do efeito Trabuco e expectativa do PIB",
-  "Lula lamenta morte do ex-ministro e deputado Eunício Oliveira"
+  "Lula lamenta morte do ex-ministro e deputado Eunício Oliveira",
+  "Aplicativo da Caixa apresenta instabilidade e gera reclamações"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -116,7 +118,7 @@
    "feed": 10
   },
   "2026-11-30": {
-   "stories": 12,
+   "stories": 13,
    "feed": 3
   }
  }

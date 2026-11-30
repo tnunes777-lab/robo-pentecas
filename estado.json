@@ -57,7 +57,8 @@
   "pa:b37948c8439a:feed": 1796065225.7261498,
   "rss:e4d1988a0319": 1796068808.6482596,
   "rss:4a3cfe05a561": 1796072409.8660607,
-  "tg:profdanuzioneto/45677": 1796076010.0805411
+  "tg:profdanuzioneto/45677": 1796076010.0805411,
+  "rss:501a6261a5da": 1796079608.665096
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -111,7 +112,8 @@
   "Promotoria militar de Israel pede pena de morte para palestino",
   "Estônia fecha fronteira com a Rússia após acusação de sabotagem",
   "Lula parabeniza líder de centro-direita por vitória na Espanha",
-  "Anthropic descobre falha em criptografia quântica"
+  "Anthropic descobre falha em criptografia quântica",
+  "Ex-pregador salafista convertido ao cristianismo é preso no Egito"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -133,7 +135,8 @@
   "2026-11-30-15",
   "2026-11-30-17",
   "2026-11-30-18",
-  "2026-11-30-19"
+  "2026-11-30-19",
+  "2026-11-30-20"
  ],
  "dias": {
   "2026-11-28": {
@@ -146,7 +149,7 @@
   },
   "2026-11-30": {
    "stories": 15,
-   "feed": 10
+   "feed": 11
   }
  },
  "pa_story": "2026-11-30",

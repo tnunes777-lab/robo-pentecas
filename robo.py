@@ -142,6 +142,39 @@ def ler_rss(url, cristao=True, fonte_exibir="", categoria=""):
     return itens
 
 
+def ler_portas_abertas():
+    """Últimas notícias do site da Portas Abertas (o Telegram deles está parado)."""
+    base = CFG.get("portas_abertas_url", "https://portasabertas.org.br/noticias")
+    html = requests.get(base, headers=UA, timeout=30).text
+    s = BeautifulSoup(html, "html.parser")
+    links = []
+    for a in s.find_all("a", href=True):
+        h = a["href"]
+        if "/noticias/" in h and h.rstrip("/").count("/") >= 5 and h not in links:
+            links.append(h)
+    itens = []
+    for url in links[:6]:
+        try:
+            art = BeautifulSoup(requests.get(url, headers=UA, timeout=30).text, "html.parser")
+            meta = lambda p: (art.find("meta", property=p) or {}).get("content", "")
+            titulo, desc, data = meta("og:title"), meta("og:description"), meta("article:published_time")
+            quando = datetime.fromisoformat(data) if data else datetime.now(timezone.utc)
+            if not titulo or quando < datetime.now(timezone.utc) - timedelta(days=21):
+                continue
+            itens.append({
+                "id": "pa:" + hashlib.md5(url.encode()).hexdigest()[:12],
+                "bruto": titulo + "\n" + desc,
+                "texto": limpar(titulo + "\n" + desc),
+                "links": [url], "quando": quando, "canal": "portasabertas.org.br",
+                "origem": "portas", "categoria_fixa": "cristao",
+                "fonte_exibir": "Portas Abertas",
+            })
+        except Exception as e:
+            log("Erro lendo artigo Portas Abertas:", e)
+    itens.sort(key=lambda i: i["quando"], reverse=True)
+    return itens
+
+
 # ---------------------------------------------------------------- filtro e classificação
 
 PROPAGANDA = [
@@ -201,8 +234,8 @@ def classificar_simples(item):
         fonte = m.group(1).strip()
         titulo = titulo[: m.start()].strip()
     # no modo simples não copiamos o texto das matérias dos sites (só a manchete)
-    resumo = "" if item["origem"].startswith("rss") else " ".join(linhas[1:])[:220]
-    if item["origem"] == "rss":
+    resumo = "" if item["origem"].startswith("rss") or item["origem"] == "portas" else " ".join(linhas[1:])[:220]
+    if item["origem"] in ("rss", "portas"):
         fonte = item["canal"].replace("noticias.", "")
     return {"categoria": cat, "impacto": impacto, "titulo": titulo, "resumo": resumo, "fonte": fonte}
 
@@ -570,6 +603,11 @@ def legenda(n):
 
 # ---------------------------------------------------------------- rodada
 
+def intervalo_stories():
+    """Segundos entre stories, para espalhar o limite do dia das 6h à 0h30."""
+    return (18.5 * 3600) / max(1, max_stories_hoje())
+
+
 def max_stories_hoje():
     """Na primeira semana posta menos, para o Instagram se acostumar com a conta."""
     try:
@@ -638,6 +676,43 @@ def rodada(teste=False):
         else:
             log("Sem notícia de", cat_feed, "para o feed agora")
 
+    # ---- PORTAS ABERTAS: 1 story e 1 feed por dia, com fonte
+    pa = CFG.get("portas_abertas", {})
+    for tipo, hora in (("story", pa.get("hora_story", 14)), ("feed", pa.get("hora_feed", 16))):
+        chave = f"pa_{tipo}"
+        if agora.hour >= hora and st.get(chave) != hoje and usados < limite:
+            try:
+                lista = [i for i in ler_portas_abertas() if f"{i['id']}:{tipo}" not in st["postados"]]
+            except Exception as e:
+                log("Erro Portas Abertas:", e)
+                lista = []
+            if not lista:
+                log("Portas Abertas: nada novo para", tipo)
+                continue
+            i = lista[0]
+            n = classificar_simples(i)
+            if GEMINI_KEY:
+                try:
+                    g = classificar_gemini(i)
+                    n["titulo"] = (g.get("titulo") or n["titulo"]).strip()
+                    n["resumo"] = (g.get("resumo") or "").strip()
+                    n["impacto"] = g.get("impacto", n["impacto"])
+                except Exception as e:
+                    log("Gemini falhou (Portas Abertas):", e)
+            n["categoria"] = "cristao"
+            n["fonte_exibir"] = "Portas Abertas"
+            caminho = CARDS / f"pa_{tipo}_{agora:%Y%m%d_%H%M}.jpg"
+            gerar_card(n, tipo, caminho)
+            try:
+                url = subir_imagem(caminho)
+                pid = publicar(url, tipo, legenda(n))
+                log(f"PORTAS ABERTAS {tipo} publicado:", pid, n["titulo"])
+                st["postados"][f"{i['id']}:{tipo}"] = time.time()
+                st[chave] = hoje
+                usados += 1
+            except Exception as e:
+                log("Erro Portas Abertas", tipo, e)
+
     # ---- STORY
     h = agora.hour
     no_horario = h >= CFG["stories_inicio_hora"] or h < CFG["stories_fim_hora"] or (CFG["stories_fim_hora"] == 0 and h == 0 and agora.minute < 45)
@@ -645,6 +720,8 @@ def rodada(teste=False):
         log("Fora do horário dos stories")
     elif dia["stories"] >= max_stories_hoje() or usados >= limite:
         log("Limite do dia atingido, sem story")
+    elif time.time() - st.get("ultimo_story", 0) < intervalo_stories() - 120:
+        log("Ainda cedo para o próximo story (espalhando ao longo do dia)")
     else:
         lista = [i for i in candidatos(st, itens) if i["origem"] in ("telegram", "rss_noticia")]
         n = preparar(st, lista)
@@ -655,6 +732,7 @@ def rodada(teste=False):
                 url = subir_imagem(caminho)
                 pid = publicar(url, "story")
                 log("STORY publicado:", pid, n["titulo"])
+                st["ultimo_story"] = time.time()
                 st["titulos"].append(n["titulo"])
                 dia["stories"] += 1
             except Exception as e:

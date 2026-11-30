@@ -12,7 +12,7 @@
   "stories_inicio_hora": 6,
   "stories_fim_hora": 0,
   "limite_seguro_por_dia": 48,
-  "max_stories_por_dia": 38,
+  "max_stories_por_dia": 34,
   "feed_horarios": {
     "7": "geopolitica",
     "8": "cristao",
@@ -59,5 +59,9 @@
       "url": "https://www.infomoney.com.br/feed/",
       "fonte": "InfoMoney"
     }
-  ]
+  ],
+  "portas_abertas": {
+    "hora_story": 14,
+    "hora_feed": 16
+  }
 }

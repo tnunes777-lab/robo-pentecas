@@ -49,7 +49,8 @@
   "rss:f92a460e5ff9": 1796045406.0113966,
   "tg:profdanuzioneto/45662": 1796047205.8020444,
   "rss:cb58817fcf12": 1796047219.8702114,
-  "rss:e0bb78d09e26": 1796049005.6226687
+  "rss:e0bb78d09e26": 1796049005.6226687,
+  "rss:7642d660ddfd": 1796050808.2822638
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -97,7 +98,8 @@
   "Aplicativo da Caixa apresenta instabilidade e gera reclamações",
   "Tereza Cristina defende voto secreto para a presidência do Senado",
   "Forte terremoto é registrado na região sul do México",
-  "Janja é nomeada coordenadora da posse presidencial de 2027"
+  "Janja é nomeada coordenadora da posse presidencial de 2027",
+  "Israel autoriza plano de Trump e tropas internacionais devem entrar em Gaza"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -113,7 +115,8 @@
   "2026-11-30-07",
   "2026-11-30-08",
   "2026-11-30-10",
-  "2026-11-30-11"
+  "2026-11-30-11",
+  "2026-11-30-12"
  ],
  "dias": {
   "2026-11-28": {
@@ -126,7 +129,7 @@
   },
   "2026-11-30": {
    "stories": 15,
-   "feed": 4
+   "feed": 5
   }
  }
 }

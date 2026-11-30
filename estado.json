@@ -43,7 +43,9 @@
   "rss:f832925de490": 1796040005.6374178,
   "rss:03b9a0f0116d": 1796040006.4525115,
   "rss:d06761031c8d": 1796040007.2048924,
-  "rss:8658f29615c6": 1796041805.819587
+  "rss:8658f29615c6": 1796041805.819587,
+  "rss:f9a04437bf4c": 1796043606.9086366,
+  "rss:c1104bb5c435": 1796043622.5941188
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -85,7 +87,9 @@
   "Lula e Trabuco discutem nova etapa do ajuste fiscal",
   "Deputado Janones quer mudar regimento para ter tempo de liderança na Câmara",
   "Abertura dos mercados e índices futuros dos EUA nesta segunda",
-  "Meta facilita denúncia de conteúdo ilegal na União Europeia"
+  "Meta facilita denúncia de conteúdo ilegal na União Europeia",
+  "Ibovespa Futuro sobe com repercussão do efeito Trabuco e expectativa do PIB",
+  "Lula lamenta morte do ex-ministro e deputado Eunício Oliveira"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -99,7 +103,8 @@
   "2026-11-29-20",
   "2026-11-29-21",
   "2026-11-30-07",
-  "2026-11-30-08"
+  "2026-11-30-08",
+  "2026-11-30-10"
  ],
  "dias": {
   "2026-11-28": {
@@ -111,8 +116,8 @@
    "feed": 10
   },
   "2026-11-30": {
-   "stories": 11,
-   "feed": 2
+   "stories": 12,
+   "feed": 3
   }
  }
 }

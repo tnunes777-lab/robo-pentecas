@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageOps
 
 BASE = Path(__file__).parent
 CFG = json.loads((BASE / "config.json").read_text(encoding="utf-8"))
@@ -250,6 +250,9 @@ Leia a notícia abaixo e responda SÓ um JSON com:
 - "titulo": manchete REESCRITA com suas palavras, em português, máx 90 caracteres, sem emoji, informativa e neutra
 - "resumo": 1 ou 2 frases REESCRITAS explicando o fato e por que importa, máx 220 caracteres. Não invente nada que não esteja no texto.
 - "fonte": veículo citado no texto (ex.: "Folha", "Reuters") ou "" se não houver
+- "foto": 2 a 4 palavras EM INGLÊS para buscar uma foto de banco de imagens que represente o assunto:
+  lugar, bandeira, prédio ou objeto (ex.: "Paris eiffel tower", "Estonia winter border", "judge gavel", "stock market screen").
+  NUNCA nome de pessoa.
 Notícia:
 \"\"\"{item['texto'][:1500]}\"\"\""""
     ultimo = None
@@ -450,6 +453,174 @@ def gerar_card(n, formato, destino):
     return destino
 
 
+# ---------------------------------------------------------------- card com foto (estilo CNN)
+
+VERMELHO = (220, 30, 45)
+
+
+def _cover(img, W, H):
+    return ImageOps.fit(img.convert("RGB"), (W, H), Image.LANCZOS, centering=(0.5, 0.4))
+
+
+def _degrade(W, H, inicio, forca=245):
+    """Escurecido de baixo para cima (começa em `inicio` da altura)."""
+    g = Image.new("L", (1, H), 0)
+    for y in range(H):
+        t = max(0.0, (y / H - inicio) / (1 - inicio))
+        g.putpixel((0, y), int(forca * min(1, t ** 0.9)))
+    return g.resize((W, H))
+
+
+def gerar_card_foto(n, formato, foto, destino):
+    W, H = (1080, 1920) if formato == "story" else (1080, 1350)
+    story = formato == "story"
+    cat = CATS[n["categoria"]]
+    cor = cat["cor"]
+
+    base = _cover(Image.open(foto), W, H)
+    # leve escurecida geral + escurecido forte embaixo + um pouco no topo
+    base = Image.blend(base, Image.new("RGB", (W, H), (0, 0, 0)), 0.18 if story else 0.28)
+    preto = Image.new("RGB", (W, H), (5, 7, 12))
+    base = Image.composite(preto, base, _degrade(W, H, 0.38 if story else 0.18, 245 if story else 250))
+    topo = Image.new("L", (1, H), 0)
+    for y in range(int(H * 0.18)):
+        topo.putpixel((0, y), int(170 * (1 - y / (H * 0.18))))
+    base = Image.composite(preto, base, topo.resize((W, H)))
+    d = ImageDraw.Draw(base, "RGBA")
+
+    M = 70
+    # ---- topo: marca
+    ty = 120 if story else 60
+    fm = fonte(40, "Black")
+    base = _texto_glow(base, (M, ty), CFG["marca"], fm, cor, 10)
+    d = ImageDraw.Draw(base, "RGBA")
+    d.rectangle([M, ty + 56, M + 90, ty + 62], fill=VERMELHO)
+
+    # ---- bloco de baixo (de baixo para cima)
+    larg = W - 2 * M
+    rodape_h = 150 if story else 120
+    y_fim = H - rodape_h - (60 if story else 30)
+
+    ft, ls, tam = caber(d, n["titulo"], larg, 5 if story else 4, 82 if story else 70, 46, "ExtraBold")
+    lh = int(tam * 1.16)
+    lr, tr, fr = [], 0, None
+    if n.get("resumo"):
+        fr, lr, tr = caber(d, n["resumo"], larg, 3, 40, 30, "Medium")
+    alt_r = (24 + len(lr) * int(tr * 1.35)) if lr else 0
+    fonte_h = 52 if n.get("fonte_exibir") else 0
+    y = y_fim - fonte_h - alt_r - len(ls) * lh
+
+    # selo
+    fs = fonte(34, "Bold")
+    urgente = n.get("impacto", 0) >= 7
+    rotulo = "URGENTE" if urgente else cat["nome"]
+    ws = d.textlength(rotulo, font=fs)
+    sy = y - 92
+    d.rounded_rectangle([M, sy, M + ws + 56, sy + 64], radius=32, fill=VERMELHO if urgente else cor)
+    d.text((M + 28, sy + 13), rotulo, font=fs, fill=(255, 255, 255))
+
+    # sombra suave atrás da manchete e do resumo (legibilidade em fotos agitadas)
+    sombra = Image.new("L", (W, H), 0)
+    ds = ImageDraw.Draw(sombra)
+    yy = y
+    for l in ls:
+        ds.text((M, yy), l, font=ft, fill=255); yy += lh
+    if lr:
+        yy += 24
+        for l in lr:
+            ds.text((M, yy), l, font=fr, fill=255); yy += int(tr * 1.35)
+    sombra = sombra.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(18))
+    base = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), base, sombra.point(lambda v: int(v * 0.75)))
+    d = ImageDraw.Draw(base, "RGBA")
+    # manchete
+    for l in ls:
+        d.text((M, y), l, font=ft, fill=(255, 255, 255))
+        y += lh
+    # resumo
+    if lr:
+        y += 24
+        for l in lr:
+            d.text((M, y), l, font=fr, fill=(215, 222, 235))
+            y += int(tr * 1.35)
+    # fonte
+    if n.get("fonte_exibir"):
+        ff = fonte(30, "SemiBold")
+        d.text((M, y + 16), "Fonte: " + n["fonte_exibir"], font=ff, fill=(175, 185, 205))
+
+    # ---- rodapé: botão "siga" + data
+    by = H - rodape_h
+    fb = fonte(36, "Bold")
+    txt = "SIGA @OSPENTECASOFICIAL"
+    wb = d.textlength(txt, font=fb)
+    d.rounded_rectangle([M, by, M + wb + 70, by + 84], radius=26, fill=(255, 255, 255))
+    d.text((M + 35, by + 22), txt, font=fb, fill=(15, 18, 28))
+    fd = fonte(28, "SemiBold")
+    data = datetime.now(TZ).strftime("%d.%m.%Y")
+    d.text((W - M - d.textlength(data, font=fd), by + 28), data, font=fd, fill=(170, 180, 200))
+
+    base.save(destino, "JPEG", quality=92)
+    return destino
+
+
+
+PIXABAY_KEY = os.getenv("PIXABAY_API_KEY", "")
+FOTO_PADRAO = {
+    "geopolitica": "world map globe",
+    "politica": "Brasilia Brazil congress",
+    "tecnologia": "technology circuit",
+    "cristao": "church cross",
+}
+
+
+def buscar_foto(termo, formato, st):
+    """Busca uma foto livre no Pixabay (uso comercial liberado, sem crédito obrigatório).
+    Guarda o resultado da busca por 24 h, como o Pixabay pede, e não repete foto."""
+    if not PIXABAY_KEY or not termo:
+        return None
+    try:
+        cache = st.setdefault("cache_fotos", {})
+        chave = f"{termo}|{formato}"
+        hits = cache.get(chave, {}).get("hits")
+        if not hits or time.time() - cache[chave]["quando"] > 23 * 3600:
+            r = requests.get("https://pixabay.com/api/", params={
+                "key": PIXABAY_KEY, "q": termo[:100], "image_type": "photo", "safesearch": "true",
+                "orientation": "vertical" if formato == "story" else "all", "per_page": 30,
+                "min_width": 900}, timeout=30)
+            hits = [{"id": h["id"], "url": h["largeImageURL"]} for h in r.json().get("hits", [])]
+            cache[chave] = {"quando": time.time(), "hits": hits}
+            # mantém o cache pequeno
+            for k in sorted(cache, key=lambda k: cache[k]["quando"])[:-60]:
+                cache.pop(k, None)
+        usadas = set(st.setdefault("fotos_usadas", []))
+        for h in hits:
+            if str(h["id"]) in usadas:
+                continue
+            destino = CARDS / f"_foto_{h['id']}.jpg"
+            resp = requests.get(h["url"], timeout=60)
+            if resp.status_code != 200:
+                continue
+            destino.write_bytes(resp.content)
+            st["fotos_usadas"] = (st["fotos_usadas"] + [str(h["id"])])[-300:]
+            return destino
+    except Exception as e:
+        log("Pixabay falhou:", e)
+    return None
+
+
+def montar_card(n, formato, destino, st):
+    """Tenta o card com foto; se não der, usa o card neon."""
+    termo = n.get("foto") or FOTO_PADRAO.get(n["categoria"])
+    foto = buscar_foto(termo, formato, st)
+    if foto:
+        try:
+            gerar_card_foto(n, formato, foto, destino)
+            foto.unlink(missing_ok=True)
+            return destino
+        except Exception as e:
+            log("Card com foto falhou:", e)
+    return gerar_card(n, formato, destino)
+
+
 # ---------------------------------------------------------------- instagram
 
 def ig(metodo, caminho, **params):
@@ -508,6 +679,8 @@ def subir_imagem(caminho):
 
 def limpar_cards_antigos():
     limite = time.time() - 3 * 86400
+    for f in CARDS.glob("_foto_*.jpg"):
+        f.unlink(missing_ok=True)
     for f in CARDS.glob("*.jpg"):
         if f.stat().st_mtime < limite:
             f.unlink()
@@ -580,6 +753,7 @@ def preparar(st, lista, categoria=None, max_tentativas=6):
                 n["titulo"] = (g.get("titulo") or n["titulo"]).strip()
                 n["resumo"] = (g.get("resumo") or "").strip()
                 n["impacto"] = g.get("impacto", n["impacto"])
+                n["foto"] = (g.get("foto") or "").strip()
                 if any(parecido(n["titulo"], t) for t in st["titulos"]):
                     continue
             except Exception as e:
@@ -661,7 +835,7 @@ def rodada(teste=False):
         n = preparar(st, lista, categoria=cat_feed, max_tentativas=10)
         if n:
             caminho = CARDS / f"feed_{agora:%Y%m%d_%H%M}.jpg"
-            gerar_card(n, "feed", caminho)
+            montar_card(n, "feed", caminho, st)
             try:
                 url = subir_imagem(caminho)
                 pid = publicar(url, "feed", legenda(n))
@@ -697,12 +871,13 @@ def rodada(teste=False):
                     n["titulo"] = (g.get("titulo") or n["titulo"]).strip()
                     n["resumo"] = (g.get("resumo") or "").strip()
                     n["impacto"] = g.get("impacto", n["impacto"])
+                    n["foto"] = (g.get("foto") or "").strip()
                 except Exception as e:
                     log("Gemini falhou (Portas Abertas):", e)
             n["categoria"] = "cristao"
             n["fonte_exibir"] = "Portas Abertas"
             caminho = CARDS / f"pa_{tipo}_{agora:%Y%m%d_%H%M}.jpg"
-            gerar_card(n, tipo, caminho)
+            montar_card(n, tipo, caminho, st)
             try:
                 url = subir_imagem(caminho)
                 pid = publicar(url, tipo, legenda(n))
@@ -727,7 +902,7 @@ def rodada(teste=False):
         n = preparar(st, lista)
         if n:
             caminho = CARDS / f"story_{agora:%Y%m%d_%H%M}.jpg"
-            gerar_card(n, "story", caminho)
+            montar_card(n, "story", caminho, st)
             try:
                 url = subir_imagem(caminho)
                 pid = publicar(url, "story")

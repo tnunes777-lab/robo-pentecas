@@ -250,9 +250,10 @@ Leia a notícia abaixo e responda SÓ um JSON com:
 - "titulo": manchete REESCRITA com suas palavras, em português, máx 90 caracteres, sem emoji, informativa e neutra
 - "resumo": 1 ou 2 frases REESCRITAS explicando o fato e por que importa, máx 220 caracteres. Não invente nada que não esteja no texto.
 - "fonte": veículo citado no texto (ex.: "Folha", "Reuters") ou "" se não houver
-- "foto": 2 a 4 palavras EM INGLÊS para buscar uma foto de banco de imagens que represente o assunto:
-  lugar, bandeira, prédio ou objeto (ex.: "Paris eiffel tower", "Estonia winter border", "judge gavel", "stock market screen").
-  NUNCA nome de pessoa.
+- "foto": 2 ou 3 palavras EM INGLÊS para buscar uma foto séria e neutra num banco de imagens.
+  Prefira a BANDEIRA do país envolvido ou a VISTA da cidade/prédio oficial (ex.: "Lebanon flag", "Beirut city",
+  "Brazil congress Brasilia", "Germany flag", "judge gavel", "stock market screen", "church interior").
+  NUNCA nome de pessoa. NUNCA palavras como war, attack, conflict, explosion, crime, fire, celebration.
 Notícia:
 \"\"\"{item['texto'][:1500]}\"\"\""""
     ultimo = None
@@ -590,12 +591,26 @@ def buscar_foto(termo, formato, st):
         if not hits or time.time() - cache[chave]["quando"] > 23 * 3600:
             r = requests.get("https://pixabay.com/api/", params={
                 "key": PIXABAY_KEY, "q": termo[:100], "image_type": "photo", "safesearch": "true",
-                "orientation": "vertical" if formato == "story" else "all", "per_page": 30,
+                "orientation": "vertical" if formato == "story" else "all", "per_page": 60,
                 "min_width": 900}, timeout=30)
             if r.status_code != 200 or not r.text.lstrip().startswith("{"):
                 log(f"Pixabay respondeu {r.status_code}: {r.text[:120]}")
                 return None
-            hits = [{"id": h["id"], "url": h["largeImageURL"]} for h in r.json().get("hits", [])]
+            palavras_busca = [w.lower() for w in re.findall(r"[A-Za-z]{4,}", termo)]
+            proibidas = ("firework", "pyrotechnic", "party", "celebrat", "new year", "wedding", "christmas",
+                         "birthday", "carnival", "festival", "sylvester", "explosion", "blood", "weapon", "gun",
+                         "woman", "man", "girl", "boy", "model", "portrait", "people", "person", "child")
+            hits = []
+            for h in r.json().get("hits", []):
+                tags = h.get("tags", "").lower()
+                palavras_tag = re.findall(r"[a-z]+", tags)
+                ruim = any((" " in x and x in tags) or any(t == x or (len(x) > 5 and t.startswith(x)) for t in palavras_tag)
+                           for x in proibidas)
+                if ruim:
+                    continue
+                if palavras_busca and not any(any(t.startswith(w[:5]) for t in palavras_tag) for w in palavras_busca):
+                    continue
+                hits.append({"id": h["id"], "url": h["largeImageURL"]})
             cache[chave] = {"quando": time.time(), "hits": hits}
             # mantém o cache pequeno
             for k in sorted(cache, key=lambda k: cache[k]["quando"])[:-60]:

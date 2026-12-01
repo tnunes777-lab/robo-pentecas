@@ -563,7 +563,13 @@ def gerar_card_foto(n, formato, foto, destino):
 
 
 
-PIXABAY_KEY = os.getenv("PIXABAY_API_KEY", "")
+def _limpar_chave_pixabay(bruto):
+    """Aceita a chave pura ou colada com espaços, quebra de linha ou dentro do link."""
+    m = re.search(r"\d{5,}-[0-9a-fA-F]{20,}", bruto or "")
+    return m.group(0) if m else (bruto or "").strip()
+
+
+PIXABAY_KEY = _limpar_chave_pixabay(os.getenv("PIXABAY_API_KEY", ""))
 FOTO_PADRAO = {
     "geopolitica": "world map globe",
     "politica": "Brasilia Brazil congress",
@@ -586,6 +592,9 @@ def buscar_foto(termo, formato, st):
                 "key": PIXABAY_KEY, "q": termo[:100], "image_type": "photo", "safesearch": "true",
                 "orientation": "vertical" if formato == "story" else "all", "per_page": 30,
                 "min_width": 900}, timeout=30)
+            if r.status_code != 200 or not r.text.lstrip().startswith("{"):
+                log(f"Pixabay respondeu {r.status_code}: {r.text[:120]}")
+                return None
             hits = [{"id": h["id"], "url": h["largeImageURL"]} for h in r.json().get("hits", [])]
             cache[chave] = {"quando": time.time(), "hits": hits}
             # mantém o cache pequeno

@@ -60,7 +60,8 @@
   "tg:profdanuzioneto/45677": 1796076010.0805411,
   "rss:501a6261a5da": 1796079608.665096,
   "rss:84b664ced5ed": 1796083210.1344864,
-  "rss:fea85c12b5dc": 1796094009.9510252
+  "rss:fea85c12b5dc": 1796094009.9510252,
+  "rss:aac167da62d8": 1796115608.4887593
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -117,7 +118,8 @@
   "Anthropic descobre falha em criptografia quântica",
   "Ex-pregador salafista convertido ao cristianismo é preso no Egito",
   "Luiz Carlos Trabuco é apontado por Lula para liderar a economia",
-  "Governo do Canadá sofre ataques cibernéticos usando inteligencia artificial"
+  "Governo do Canadá sofre ataques cibernéticos usando inteligencia artificial",
+  "FDP revisa regra e reacende debate sobre cordão sanitário na Alemanha"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -157,12 +159,12 @@
    "feed": 12
   },
   "2026-12-01": {
-   "stories": 1,
+   "stories": 2,
    "feed": 0
   }
  },
  "pa_story": "2026-11-30",
  "pa_feed": "2026-11-30",
  "cache_fotos": {},
- "ultimo_story": 1796094027.9448555
+ "ultimo_story": 1796115618.6848364
 }

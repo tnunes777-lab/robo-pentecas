@@ -61,7 +61,8 @@
   "rss:501a6261a5da": 1796079608.665096,
   "rss:84b664ced5ed": 1796083210.1344864,
   "rss:fea85c12b5dc": 1796094009.9510252,
-  "rss:aac167da62d8": 1796115608.4887593
+  "rss:aac167da62d8": 1796115608.4887593,
+  "rss:c379be3fa969": 1796119210.318748
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -119,7 +120,8 @@
   "Ex-pregador salafista convertido ao cristianismo é preso no Egito",
   "Luiz Carlos Trabuco é apontado por Lula para liderar a economia",
   "Governo do Canadá sofre ataques cibernéticos usando inteligencia artificial",
-  "FDP revisa regra e reacende debate sobre cordão sanitário na Alemanha"
+  "FDP revisa regra e reacende debate sobre cordão sanitário na Alemanha",
+  "Crise na UE: exigência alemã sobre Ucrânia ameaça união"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -143,7 +145,8 @@
   "2026-11-30-18",
   "2026-11-30-19",
   "2026-11-30-20",
-  "2026-11-30-21"
+  "2026-11-30-21",
+  "2026-12-01-07"
  ],
  "dias": {
   "2026-11-28": {
@@ -160,7 +163,7 @@
   },
   "2026-12-01": {
    "stories": 2,
-   "feed": 0
+   "feed": 1
   }
  },
  "pa_story": "2026-11-30",

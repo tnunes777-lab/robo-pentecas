@@ -82,7 +82,9 @@
   "rss:b20bdc567b78": 1796158807.429187,
   "rss:a47da5c3608a": 1796158818.2895608,
   "rss:76ebea842d2f": 1796162407.8637664,
-  "rss:d286f5c8cb5c": 1796164207.0855353
+  "rss:d286f5c8cb5c": 1796164207.0855353,
+  "rss:1e3e6edd58d9": 1796166006.4507096,
+  "rss:c13ca1e45e34": 1796166007.3551967
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -159,7 +161,8 @@
   "PF prende ex-CEO do Banco Master em Brasília por descumprir ordem judicial",
   "PSOL confirma a saída do ministro Guilherme Boulos do partido",
   "CEO da Nvidia nega vazamento de dados sensíveis a suposta espiã chinesa",
-  "PF prende ex-CEO do Banco Master investigado por milícia privada"
+  "PF prende ex-CEO do Banco Master investigado por milícia privada",
+  "Valdemar Costa Neto busca reaproximação com Lula"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -193,7 +196,8 @@
   "2026-12-01-15",
   "2026-12-01-17",
   "2026-12-01-18",
-  "2026-12-01-19"
+  "2026-12-01-19",
+  "2026-12-01-20"
  ],
  "dias": {
   "2026-11-28": {
@@ -210,7 +214,7 @@
   },
   "2026-12-01": {
    "stories": 11,
-   "feed": 10
+   "feed": 11
   }
  },
  "pa_story": "2026-12-01",
@@ -3607,6 +3611,7 @@
   "2225766",
   "83837",
   "1624419",
-  "10117990"
+  "10117990",
+  "106831"
  ]
 }

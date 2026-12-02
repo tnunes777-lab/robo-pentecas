@@ -86,7 +86,9 @@
   "rss:1e3e6edd58d9": 1796166006.4507096,
   "rss:c13ca1e45e34": 1796166007.3551967,
   "rss:20b21777b554": 1796169606.3398793,
-  "rss:ab857b8b6d83": 1796169619.602684
+  "rss:ab857b8b6d83": 1796169619.602684,
+  "rss:2dbb27c5f143": 1796175006.9693215,
+  "rss:174a89e40d81": 1796175007.683111
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -166,7 +168,8 @@
   "PF prende ex-CEO do Banco Master investigado por milícia privada",
   "Valdemar Costa Neto busca reaproximação com Lula",
   "TSE julga contas da campanha de Lula e Alckmin nesta sexta-feira",
-  "Camara dos EUA aprova projeto para liberar arquivos do caso Epstein"
+  "Camara dos EUA aprova projeto para liberar arquivos do caso Epstein",
+  "Warren Buffett, megainvestidor americano, morre aos 96 anos"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -218,7 +221,7 @@
    "feed": 12
   },
   "2026-12-01": {
-   "stories": 12,
+   "stories": 13,
    "feed": 12
   }
  },
@@ -3823,7 +3826,7 @@
    ]
   }
  },
- "ultimo_story": 1796169633.409299,
+ "ultimo_story": 1796175021.043389,
  "fotos_usadas": [
   "10444646",
   "3607410",
@@ -3848,6 +3851,7 @@
   "10117990",
   "106831",
   "4471884",
-  "826993"
+  "826993",
+  "4424867"
  ]
 }

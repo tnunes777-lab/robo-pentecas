@@ -98,7 +98,9 @@
   "rss:56b932d8def6": 1796229051.9543502,
   "pa:db14e9793918:story": 1796230832.7344894,
   "rss:5c0d0b57f379": 1796234409.200439,
-  "rss:3c3342c2ec26": 1796234424.9162877
+  "rss:3c3342c2ec26": 1796234424.9162877,
+  "pa:db14e9793918:feed": 1796239831.4462352,
+  "rss:7747f61dbf0c": 1796239831.4463298
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -188,7 +190,8 @@
   "União Europeia proíbe IA com imagens de nudez sem consentimento",
   "Chile liberta atletas franceses acusados de danificar sítio arqueológico",
   "Valdemar diz que governo e Moraes rejeitam anistia",
-  "Congresso inicia análise da MP do imposto do pecado"
+  "Congresso inicia análise da MP do imposto do pecado",
+  "Alcolumbre relata acordo com Lula para adiar vaga no STF para 2027"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -248,12 +251,12 @@
    "feed": 12
   },
   "2026-12-02": {
-   "stories": 5,
+   "stories": 6,
    "feed": 4
   }
  },
  "pa_story": "2026-12-02",
- "pa_feed": "2026-12-01",
+ "pa_feed": "2026-12-02",
  "cache_fotos": {
   "Lebanon smoke explosion building|story": {
    "quando": 1796120080.315805,
@@ -5302,7 +5305,7 @@
    ]
   }
  },
- "ultimo_story": 1796234440.4574797,
+ "ultimo_story": 1796239846.4680371,
  "fotos_usadas": [
   "10444646",
   "3607410",
@@ -5339,6 +5342,8 @@
   "4843615",
   "2225765",
   "91416",
-  "2697057"
+  "2697057",
+  "2131332",
+  "9000410"
  ]
 }

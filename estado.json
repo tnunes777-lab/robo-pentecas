@@ -104,7 +104,8 @@
   "rss:be4a0b193dc2": 1796241609.2282398,
   "rss:4ce8180cb611": 1796245209.4930358,
   "rss:75ab2e409eb5": 1796245222.2210562,
-  "rss:480491cfb6e2": 1796248808.5734346
+  "rss:480491cfb6e2": 1796248808.5734346,
+  "rss:2cc4561325b4": 1796250609.5764375
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -199,7 +200,8 @@
   "Ataques russos na Ucrania deixam 17 mortos e atingem regiao em Kiev",
   "STF cobra do governo explicações sobre transição do fim da escala 6x1",
   "Pedido de vista adia votação sobre redução da maioridade penal na Câmara",
-  "Russia levara dados sobre ataque a onibus a organizacoes internacionais"
+  "Russia levara dados sobre ataque a onibus a organizacoes internacionais",
+  "MDB no Senado apoia unanimente Renan Filho para Ministrio dos Transportes"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -262,7 +264,7 @@
    "feed": 12
   },
   "2026-12-02": {
-   "stories": 7,
+   "stories": 8,
    "feed": 7
   }
  },
@@ -5505,7 +5507,7 @@
    ]
   }
  },
- "ultimo_story": 1796245236.7648787,
+ "ultimo_story": 1796250624.5772526,
  "fotos_usadas": [
   "10444646",
   "3607410",
@@ -5548,6 +5550,7 @@
   "7047830",
   "3114265",
   "10117989",
-  "2877540"
+  "2877540",
+  "9000416"
  ]
 }

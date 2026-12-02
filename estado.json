@@ -90,7 +90,8 @@
   "rss:2dbb27c5f143": 1796175006.9693215,
   "rss:174a89e40d81": 1796175007.683111,
   "rss:e33cae14836d": 1796180407.1488147,
-  "rss:4ba961b70ef8": 1796202007.0444787
+  "rss:4ba961b70ef8": 1796202007.0444787,
+  "rss:4125a84eb2e4": 1796205609.6042354
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -173,7 +174,8 @@
   "Camara dos EUA aprova projeto para liberar arquivos do caso Epstein",
   "Warren Buffett, megainvestidor americano, morre aos 96 anos",
   "Desenvolvimento humano global atinge menor ritmo histórico, alerta ONU",
-  "Kim Jong-un reforça laços estratégicos com Xi Jinping em Pequim"
+  "Kim Jong-un reforça laços estratégicos com Xi Jinping em Pequim",
+  "EUA alertam sobre risco de expansão da guerra na Ucrânia para outros países"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -209,7 +211,8 @@
   "2026-12-01-18",
   "2026-12-01-19",
   "2026-12-01-20",
-  "2026-12-01-21"
+  "2026-12-01-21",
+  "2026-12-02-07"
  ],
  "dias": {
   "2026-11-28": {
@@ -230,7 +233,7 @@
   },
   "2026-12-02": {
    "stories": 2,
-   "feed": 0
+   "feed": 1
   }
  },
  "pa_story": "2026-12-01",
@@ -4228,6 +4231,7 @@
   "826993",
   "4424867",
   "3414149",
-  "2470354"
+  "2470354",
+  "7120297"
  ]
 }

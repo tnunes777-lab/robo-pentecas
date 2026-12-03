@@ -107,7 +107,8 @@
   "rss:543ad7885495": 1796252410.4321997,
   "rss:02904cc05dfa": 1796256009.4127328,
   "rss:68044bcfbc43": 1796256023.1421907,
-  "rss:7a2fd0dcbff8": 1796261408.9043195
+  "rss:7a2fd0dcbff8": 1796261408.9043195,
+  "rss:75949c8ef88b": 1796266811.6023057
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -207,7 +208,8 @@
   "Trump encerra sancoes dos EUA contra o Azerbaijao",
   "Lula deve deixar indicação para vaga no STF para 2027",
   "Polícia europeia intercepta carga de cocaína vinda do Brasil",
-  "Senado aprova projeto que proíbe alterações no texto da Bíblia"
+  "Senado aprova projeto que proíbe alterações no texto da Bíblia",
+  "EUA detêm correspondente de TV estatal russa em Washington"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -274,6 +276,10 @@
   "2026-12-02": {
    "stories": 10,
    "feed": 9
+  },
+  "2026-12-03": {
+   "stories": 1,
+   "feed": 0
   }
  },
  "pa_story": "2026-12-02",
@@ -5811,9 +5817,214 @@
      "url": "https://pixabay.com/get/g17dd7453104b077c357fdd52c896edfc0d9dad18c31e1c64709548cb6f979e6586f065a6472a8e873aeaefb7f5241ec057c81874fc56a4a89cdcab57e15ea681_1280.jpg"
     }
    ]
+  },
+  "USA flag Washington DC|story": {
+   "quando": 1796266813.0328076,
+   "hits": [
+    {
+     "id": 552645,
+     "url": "https://pixabay.com/get/gf29cbb46260998940cd974de96d10b8506f0658d2704b5cc5d7fc94fe9d4e970d32e3d5f6150c712b4b4321601369e9ac03c8de4222573b837af1215c2a5e98c_1280.jpg"
+    },
+    {
+     "id": 227554,
+     "url": "https://pixabay.com/get/gc37dfb8e106fb600d022189e867f5f9d19f10cc260764f18a50a4d62afc3cfcec63f1d448c278e80a78da6b0378722e6ace064445270285c4635a4c415393eef_1280.jpg"
+    },
+    {
+     "id": 4304477,
+     "url": "https://pixabay.com/get/g9ff1145e573ef7bbc17702afead76db0b83070e114b9dcd383ab9530da672a5b4dda6ffe10b337f175c4244b2fd97103c908f26b3a81847d7621525e650a0585_1280.jpg"
+    },
+    {
+     "id": 85534,
+     "url": "https://pixabay.com/get/ga1677da29b08a84d5ea319ca46e30a66c5078c69e49eef5e7c7438eef6d2271c6654096be50bbec472a941e0e4a371d2_1280.jpg"
+    },
+    {
+     "id": 1836231,
+     "url": "https://pixabay.com/get/g933c8614de9c5058b9ddd91c723febc1412757dae24ed5eef8d124568fc871da4537a8d177c77b301db8a0148724a3e9e7046df983f552b122a60d92bef95457_1280.jpg"
+    },
+    {
+     "id": 2223151,
+     "url": "https://pixabay.com/get/gf6addd81b8f208ccdd1dbfa26e8f15e9bc5bce879ce0471b66d0e6b27522cb15e2762406611752d534e8c801e0c633e0afd315edf4c5aad265cb0c62bddc246a_1280.jpg"
+    },
+    {
+     "id": 826991,
+     "url": "https://pixabay.com/get/g1f10e1872ef8b97db19a1e775026218a438232aeede1ab1dd32db5606b489f2b39044110d9c15cb4d6fe2d5067604fce104031dc0cfd2fad6f406b4ba9d7c2fe_1280.jpg"
+    },
+    {
+     "id": 1436636,
+     "url": "https://pixabay.com/get/g14375dbaa3ad7903572daa9d65774fbda943e617d9dd340bdb11bb328a72f07f7b2434610fd8c0345e2502d3bcd94ede96267f641ff40e6c01e348d98161096d_1280.jpg"
+    },
+    {
+     "id": 7365226,
+     "url": "https://pixabay.com/get/g7c47f5386ba16fea72038323f3e1270201f225c136fb088196132411c9f827b2e9cff0b5579ca83b2a5db8f46e6adb4b2b401e5feb8e7c88c1dbc1f92cb7e8cb_1280.jpg"
+    },
+    {
+     "id": 1648823,
+     "url": "https://pixabay.com/get/g168d962bd059ed7b65f976d45113168860d8d6aa7ce710a9560ad0bb32f69d7debdbe455a9ec61bcbfcc3fb48d3382bbff15226f4d4b93e0bb507936d66bdd28_1280.jpg"
+    },
+    {
+     "id": 2690202,
+     "url": "https://pixabay.com/get/g4cf40562924274a3db9256f3d7aa7d9287f5b16fe56f5b1a035f84311055db514d1a6802bca5ad38ae618c663884b1b51ff60727bbf36c1df29bcd8048471e94_1280.jpg"
+    },
+    {
+     "id": 2096444,
+     "url": "https://pixabay.com/get/g5adb04e4d175fc2b21c497d199416c7f9131ba79fd8c387e25c3a5092ff43437cd71b0d378590d70089efa5452315248299fb67ea50d9e8036cbc7855f253262_1280.jpg"
+    },
+    {
+     "id": 826992,
+     "url": "https://pixabay.com/get/g5faf3c8283553f0b18d767fab47bfe9c392b5589a0c106ba6dd348ac49d5c6b50381602fed04d9afc882f46b2f6fee918f31045d65753f413c6afa693a81be95_1280.jpg"
+    },
+    {
+     "id": 4457050,
+     "url": "https://pixabay.com/get/g217c3b5e41cd32129c966834c99e4378dce0f239ab9849f18d36a72b9698c2a3cb6e2dbc2a35028b8b10b6253a96fd2b5b4aa2ee8c8df398094f63729eea5063_1280.jpg"
+    },
+    {
+     "id": 2778393,
+     "url": "https://pixabay.com/get/g549cf6ded5fd349d606e2bffe3298405c5ced778fc90afe57e77a38fb4c14df0c94ea54aed9c3bdf69bdb9260240f4e005dfb542fbecd0d0792489b64930bd63_1280.jpg"
+    },
+    {
+     "id": 2645400,
+     "url": "https://pixabay.com/get/g3f44fe24b2c658043272bbcbf1849b0f05891b458a0e765eefd7d4da362d28fda86d655751806cf1c8c007c5751655513314deaaf2364532912323b847cb435e_1280.jpg"
+    },
+    {
+     "id": 4387007,
+     "url": "https://pixabay.com/get/gb8fae4cf6672ca07d24ed960afa7b829a49b9f2dbd687ebcc846f0d083405d0286e5ac0a0fa5d733a0bdba104e3f1ced21e4e16574f2519bd78c4c3418ba6f27_1280.jpg"
+    },
+    {
+     "id": 5228071,
+     "url": "https://pixabay.com/get/ga0567c8269051ec8b9567d3425db151732967afa12ee04c8395a1eeaabb48ca460045d848c8b9e2b46e1efb6c4b4872b907b3c08585ac5e1a38ead6b5616cd45_1280.jpg"
+    },
+    {
+     "id": 4980804,
+     "url": "https://pixabay.com/get/ga37c81585e419c50ab3e9d229ae58a17d35ba2e4a3f1410b5748b0425fde3a15c13cf1a52cedb9f61d807cb3abaa3f7650f6c6b0b92bc9519597f64928a7360f_1280.jpg"
+    },
+    {
+     "id": 3842913,
+     "url": "https://pixabay.com/get/gbe2a87a1b7a4e1639952e6b2e8091acb41a0f481aa0d05f6da45f0eee788243f7fe6d7dd59d1afad492bb90cbd807a479b6d4da55aa2a893c70c95ef04e68e5f_1280.jpg"
+    },
+    {
+     "id": 466512,
+     "url": "https://pixabay.com/get/g742c6e7ffb6820c1158423b5eb8553f9f85ba5a60408779cbd9d08d38069a0c7b4f7c627376e9b0fa88880d15d1953f4f008a9a2f7dfd2a6e51127e578889547_1280.jpg"
+    },
+    {
+     "id": 5043172,
+     "url": "https://pixabay.com/get/gdd0d0756138f6f277ee5da3ac24883bbfaa9a355721ded2f4d836e4ff4cecb4682681283582b7ae96a49806abefca1f43ad57547cd87c0f3421961616a4919d5_1280.jpg"
+    },
+    {
+     "id": 3429902,
+     "url": "https://pixabay.com/get/g4941edcec901d234e58e390744bb4b1e608433bedff78868b11f38488fbf046a1318ca7cda0b536aa4fb450f231390d40629833c5f10de5f3a067a39ab9d2a86_1280.jpg"
+    },
+    {
+     "id": 4558069,
+     "url": "https://pixabay.com/get/g15dda6220b5028318f65e3acb04165ba349ecb17ee564668bc032de881d03510cca5bed9e129406f57ba4cf425ef189f899924fa4ff3a27b96ba9993cea8ff4e_1280.jpg"
+    },
+    {
+     "id": 2084690,
+     "url": "https://pixabay.com/get/g8be9dfd6441fc66bc117c1e6e4a904a6b1406f033c8d6adab09e42c1d0d7ac13a8068a7a9720766bae768f33326b5eddc8e33f92a224c584b051729c116d97b8_1280.jpg"
+    },
+    {
+     "id": 2212102,
+     "url": "https://pixabay.com/get/gd7cc54b8c8f184886e7892577a560483b4e1a9da886c8eec9908097c46cfc6c2d9d6000f2a2642c559e5567d45af43270b01314a6cfbc9cfacdb9522d5fb7a3d_1280.jpg"
+    },
+    {
+     "id": 80103,
+     "url": "https://pixabay.com/get/g3560deb0ca949a9a1bf24942fe0111607d0e2f11baa136ee27e4612d11eda432995886a9359266b19032ccf5b5a0b9e6_1280.jpg"
+    },
+    {
+     "id": 1626594,
+     "url": "https://pixabay.com/get/ga42073027d848d13eb0eabbd1a67fa2f8a7de0ca11786d6233bef6f11096eae40b5fc4aaa0627458f5300ba92c8a6202964fd2012d6fbec6cf30ad7375f2e87f_1280.jpg"
+    },
+    {
+     "id": 2645301,
+     "url": "https://pixabay.com/get/g9a8f770fbd822b665b5de31f9ad67cbd24d6fa43aee6326269d8e1395dd48492e2923f3d82b8b2c533a53a99f7e4105310d6529588e7268ddf74782802acbcd5_1280.jpg"
+    },
+    {
+     "id": 7298417,
+     "url": "https://pixabay.com/get/gaf248af5930a9a9cd748d94983a0ec4ecf9729e0e855b92579dad0dc943205c7f3c2100062513477dd672264ea14363cdaab9fa33a1e6d6d0d84c7b2368e46a8_1280.jpg"
+    },
+    {
+     "id": 356128,
+     "url": "https://pixabay.com/get/gf97bdf18826c51d45438f1311d1d6493a36e2c5cb5594c1cb81cb7b6b33bc6c34aaa4a384f5a833debf8560198546ccd856282e2234a51d3833b878b6d7e1f87_1280.jpg"
+    },
+    {
+     "id": 2160705,
+     "url": "https://pixabay.com/get/gb54614f70cbc60f13da769e3f78b117ebfba7fd624cb383b53706c1b1972f50ef91fed54d95934409dd97964255fca0b1f2929f80e276f1926ee01d473d162ad_1280.jpg"
+    },
+    {
+     "id": 623955,
+     "url": "https://pixabay.com/get/g9186bcd3cc8c11391de03a8d01b19b11c2e39847fcf03c1a1247bb010dd825c9ccd467b9fb52b62fdea00ce9268946eec3ae1fdcade1accef0522637d62a1a2c_1280.jpg"
+    },
+    {
+     "id": 2645390,
+     "url": "https://pixabay.com/get/gfc7a2838075b7b39d8905850a66735d7e17e9897c8e6f55a37a3d0f04c7e4b6f5286a03051b563402a32bd8079d599e56eddde6b191fbb0063750fe6c77093a9_1280.jpg"
+    },
+    {
+     "id": 1136340,
+     "url": "https://pixabay.com/get/g8dd78d480064db39965856838a3e2ad620790e9f3add5979718e4567c58eba663ca83406c58c1866ca3f8f9e59148ef84d916327bd7a702ad412f872278a5b3e_1280.jpg"
+    },
+    {
+     "id": 1136337,
+     "url": "https://pixabay.com/get/g479dd8b8c9e24e3a6c836bdd3e651777d52ab3db4c22e426f6bc283f3f37d2fa72e6beba52e31d2206a138997f3e3512cd217cdc92b1abfe0d3348d04605e22f_1280.jpg"
+    },
+    {
+     "id": 3339030,
+     "url": "https://pixabay.com/get/g2040c590daf008914f118fdb44f92d511844d0be0ee67a56c0cc724cf5f15846eb065cefa7fa8ba086847466b57bbdb9e1a8dddcd9d634df95894cc0f9e70697_1280.jpg"
+    },
+    {
+     "id": 1846272,
+     "url": "https://pixabay.com/get/gdd3c3b6ecbf3c5b364974112396e79325f8055e1b0050f335d6c696aea10389e3c3c2e84ccb1abd911b3dc19387015847bc5682c27d67a10da8520c9fb6bf269_1280.jpg"
+    },
+    {
+     "id": 4243428,
+     "url": "https://pixabay.com/get/g955ca3c8b6e6cfad3e4070c37c61bc41fc4ec21a77eb03d4a0d943d9b87ff0615fa7c7a411d4f7628b0ae85bd3d554779668c3ff0e5ce0cbc9c70cb7aaf66508_1280.jpg"
+    },
+    {
+     "id": 893537,
+     "url": "https://pixabay.com/get/g0a46cd13c6db6dd6c59ac4b0c77e1d85324298391de65335b4318f1b7c9749bc2414ec63bb2d0e67ae5d8a9aee419bb67b9e98bf9581bf5313f0ad1a3020ba5a_1280.jpg"
+    },
+    {
+     "id": 1607746,
+     "url": "https://pixabay.com/get/g9e6f9b527789ba0e0878d788dafb852eaa4d1842664a4550432094d2868c960ac5d636fb9552d8aed5eedc0874a417c5f41c38f1e619f0794d87fcb852427384_1280.jpg"
+    },
+    {
+     "id": 623956,
+     "url": "https://pixabay.com/get/gc88f3f860d41dc773ac5f43162e226c770a2ee84039ab76daa8d3e966acf9ebb8a8a0c175d54dc021ed2885b60943828df7a1b2ab7188172c2b5050dc618ec83_1280.jpg"
+    },
+    {
+     "id": 333766,
+     "url": "https://pixabay.com/get/g57fed4a3597ad64fb36d5c0a6bd591e03ef2fd1676763794952e7e9c570419a516073f814146b30c392eeeb0f77a40c5966078d1376d78181136e68afa3e680d_1280.jpg"
+    },
+    {
+     "id": 1607774,
+     "url": "https://pixabay.com/get/g08de36f0988a8d964f13321656d32069ac69bdeed5680817ae772e4d06fdae0b3ce6f74cfdfff8f3a0784f0bd667ed015637977720c2d8d59a214c7570ac9c84_1280.jpg"
+    },
+    {
+     "id": 1607779,
+     "url": "https://pixabay.com/get/g149fcd6b46f0d1de095ade69544fc1de3456d705fa6ca5587bc8c4acfbd3c0f85aedda9853ef31ee79721eca8c73e2bbf97a9703344adc531c05410714b3c2c3_1280.jpg"
+    },
+    {
+     "id": 3819970,
+     "url": "https://pixabay.com/get/g54fc7552ba12c3636c29006ed134ec40691c15cf25e07ab826fe07fdc870961704c40d9a38dcab35b8af623c4d0c3e61cfa74e79a543a9afc88d19c891f3123d_1280.jpg"
+    },
+    {
+     "id": 397794,
+     "url": "https://pixabay.com/get/g4f6f2c827a192902246790dde9d71ab7eb0c4e438a1661a3e84d86c5ecd7d5055479720f16ee6e7555df83e7f5140d2b29c099d1e40782d2a8bc807c7f571aec_1280.jpg"
+    },
+    {
+     "id": 3970486,
+     "url": "https://pixabay.com/get/g4e2d103814ab43e81ee6d273f180ce6d92e5a4ed5630a0013df2756830da1946fff3012e7f9797fc13043b2f5314458ce3a779dbf1fe18c02b7e7433e16feaf6_1280.jpg"
+    },
+    {
+     "id": 14816,
+     "url": "https://pixabay.com/get/g7e3abb17592011e91672e2d1a4d7c82d12a00e3bff0efd1cd066cbb58b49b15a543a006c43bf08a386d17fba5929e532_1280.jpg"
+    },
+    {
+     "id": 1836329,
+     "url": "https://pixabay.com/get/g78bb9545e3736fbe0baf7fe2fae2b2d298c6c8e2bc39802dff580d7c71a2c4b223a7c3b7a88b0bd134254bfa6b3336699ce0bde249ab51b6dcf69d9f973eeabb_1280.jpg"
+    }
+   ]
   }
  },
- "ultimo_story": 1796261426.7060509,
+ "ultimo_story": 1796266828.02289,
  "fotos_usadas": [
   "10444646",
   "3607410",
@@ -5861,6 +6072,7 @@
   "2690851",
   "966165",
   "7041341",
-  "7166375"
+  "7166375",
+  "552645"
  ]
 }

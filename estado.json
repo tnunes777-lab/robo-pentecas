@@ -1,6 +1,5 @@
 {
  "postados": {
-  "tg:profdanuzioneto/45631": 1795915785.7090933,
   "tg:profdanuzioneto/45630": 1795916404.3430536,
   "tg:profdanuzioneto/45629": 1795943430.0064394,
   "tg:profdanuzioneto/45622": 1795957832.2562816,
@@ -108,7 +107,8 @@
   "rss:2cc4561325b4": 1796250609.5764375,
   "rss:543ad7885495": 1796252410.4321997,
   "rss:02904cc05dfa": 1796256009.4127328,
-  "rss:68044bcfbc43": 1796256023.1421907
+  "rss:68044bcfbc43": 1796256023.1421907,
+  "rss:7a2fd0dcbff8": 1796261408.9043195
  },
  "titulos": [
   "Valdemar terá reunião com Lula e diz que PL não fará oposição radical se houver indulto por 8/1",
@@ -207,7 +207,8 @@
   "MDB no Senado apoia unanimente Renan Filho para Ministrio dos Transportes",
   "Trump encerra sancoes dos EUA contra o Azerbaijao",
   "Lula deve deixar indicação para vaga no STF para 2027",
-  "Polícia europeia intercepta carga de cocaína vinda do Brasil"
+  "Polícia europeia intercepta carga de cocaína vinda do Brasil",
+  "Senado aprova projeto que proíbe alterações no texto da Bíblia"
  ],
  "feed_horas": [
   "2026-11-29-10",
@@ -272,7 +273,7 @@
    "feed": 12
   },
   "2026-12-02": {
-   "stories": 9,
+   "stories": 10,
    "feed": 9
   }
  },
@@ -5813,7 +5814,7 @@
    ]
   }
  },
- "ultimo_story": 1796256039.5812347,
+ "ultimo_story": 1796261426.7060509,
  "fotos_usadas": [
   "10444646",
   "3607410",
@@ -5860,6 +5861,7 @@
   "9000416",
   "2690851",
   "966165",
-  "7041341"
+  "7041341",
+  "7166375"
  ]
 }

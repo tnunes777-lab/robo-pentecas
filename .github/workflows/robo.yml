@@ -45,10 +45,12 @@ jobs:
       - name: Salvar estado
         if: always()
         run: |
+          git rebase --abort 2>/dev/null || true
+          git checkout -q main 2>/dev/null || true
           git add -A estado.json cards || true
           git commit -q -m "estado" || true
-          git pull -q --rebase || true
-          git push -q || true
+          git pull -q --rebase -X theirs origin main || true
+          git push -q origin HEAD:main || true
 
       - name: Chamar o próximo turno
         if: always()

@@ -267,6 +267,8 @@ Leia a notícia abaixo e responda SÓ um JSON com:
   Prefira a BANDEIRA do país envolvido ou a VISTA da cidade/prédio oficial (ex.: "Lebanon flag", "Beirut city",
   "Brazil congress Brasilia", "Germany flag", "judge gavel", "stock market screen", "church interior").
   NUNCA nome de pessoa. NUNCA palavras como war, attack, conflict, explosion, crime, fire, celebration.
+  Para notícia do Brasil, use algo como "Brazil national congress Brasilia", "Brazil supreme court building" ou "Brazil flag".
+- "pais": nome EM INGLÊS do país principal da notícia (ex.: "Brazil", "United States", "North Korea", "Paraguay") ou "" se não houver
 Notícia:
 \"\"\"{item['texto'][:1500]}\"\"\""""
     ultimo = None
@@ -592,11 +594,10 @@ FOTO_PADRAO = {
 }
 
 
-def buscar_foto(termo, formato, st):
-    """Busca uma foto livre no Pixabay (uso comercial liberado, sem crédito obrigatório).
-    Guarda o resultado da busca por 24 h, como o Pixabay pede, e não repete foto."""
+def candidatas_pixabay(termo, formato, st):
+    """Até 6 fotos do Pixabay para o termo (busca guardada por 24 h), sem as já usadas."""
     if not PIXABAY_KEY or not termo:
-        return None
+        return []
     try:
         cache = st.setdefault("cache_fotos", {})
         chave = f"{termo}|{formato}"
@@ -608,11 +609,12 @@ def buscar_foto(termo, formato, st):
                 "min_width": 900}, timeout=30)
             if r.status_code != 200 or not r.text.lstrip().startswith("{"):
                 log(f"Pixabay respondeu {r.status_code}: {r.text[:120]}")
-                return None
+                return []
             palavras_busca = [w.lower() for w in re.findall(r"[A-Za-z]{4,}", termo)]
             proibidas = ("firework", "pyrotechnic", "party", "celebrat", "new year", "wedding", "christmas",
                          "birthday", "carnival", "festival", "sylvester", "explosion", "blood", "weapon", "gun",
-                         "woman", "man", "girl", "boy", "model", "portrait", "people", "person", "child")
+                         "woman", "man", "girl", "boy", "model", "portrait", "people", "person", "child",
+                         "cat", "dog", "kitten", "puppy", "animal", "beach", "dune", "sand", "palm", "ferris")
             hits = []
             for h in r.json().get("hits", []):
                 tags = h.get("tags", "").lower()
@@ -623,31 +625,80 @@ def buscar_foto(termo, formato, st):
                     continue
                 if palavras_busca and not any(any(t.startswith(w[:5]) for t in palavras_tag) for w in palavras_busca):
                     continue
-                hits.append({"id": h["id"], "url": h["largeImageURL"]})
-            cache[chave] = {"quando": time.time(), "hits": hits}
-            # mantém o cache pequeno
-            for k in sorted(cache, key=lambda k: cache[k]["quando"])[:-60]:
-                cache.pop(k, None)
+                hits.append({"id": h["id"], "url": h["largeImageURL"], "prev": h.get("webformatURL", "")})
+            cache[chave] = {"quando": time.time(), "hits": hits[:15]}
         usadas = set(st.setdefault("fotos_usadas", []))
-        for h in hits:
-            if str(h["id"]) in usadas:
-                continue
-            destino = CARDS / f"_foto_{h['id']}.jpg"
-            resp = requests.get(h["url"], timeout=60)
-            if resp.status_code != 200:
-                continue
-            destino.write_bytes(resp.content)
-            st["fotos_usadas"] = (st["fotos_usadas"] + [str(h["id"])])[-300:]
-            return destino
+        return [h for h in hits if str(h["id"]) not in usadas][:6]
     except Exception as e:
         log("Pixabay falhou:", e)
+        return []
+
+
+def gemini_escolhe_foto(n, cands):
+    """Mostra as fotos ao Gemini junto com a manchete; ele devolve a que combina (ou nenhuma)."""
+    import base64
+    imgs = []
+    for c in cands:
+        try:
+            r = requests.get(c.get("prev") or c["url"], timeout=30)
+            if r.status_code == 200:
+                imgs.append((c, base64.b64encode(r.content).decode()))
+        except Exception:
+            pass
+    if not imgs:
+        return None
+    texto = (f"Manchete de notícia: \"{n['titulo']}\"\n"
+             f"Abaixo estão {len(imgs)} fotos numeradas de 1 a {len(imgs)}, na ordem.\n"
+             "Escolha a foto que melhor ilustra essa notícia de forma séria e CORRETA: o país, a cidade, o prédio "
+             "ou o tema certo (ex.: notícia do Brasil precisa de algo do Brasil; Coreia do Norte não é Coreia do Sul; "
+             "STF/Senado do Brasil não é o Capitólio dos EUA). Responda 0 se nenhuma combinar. "
+             "Nunca escolha animais, praias, paisagens genéricas, festas, comida ou pessoas comuns. "
+             'Responda só um JSON: {"escolha": numero}')
+    partes = [{"text": texto}] + [{"inline_data": {"mime_type": "image/jpeg", "data": b}} for _, b in imgs]
+    body = {"contents": [{"parts": partes}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0,
+                                 "thinkingConfig": {"thinkingBudget": 0}}}
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_KEY}"
+    try:
+        r = requests.post(url, json=body, timeout=60)
+        d = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+        k = int(d.get("escolha", 0))
+        return imgs[k - 1][0] if 1 <= k <= len(imgs) else None
+    except Exception as e:
+        log("Gemini não conseguiu escolher a foto:", e)
+        return None
+
+
+def buscar_foto(n, formato, st):
+    """Tenta o termo da notícia; se nada servir, tenta a bandeira do país. Devolve o caminho ou None."""
+    termos = [n.get("foto") or FOTO_PADRAO.get(n["categoria"])]
+    if n.get("pais"):
+        termos.append(f"{n['pais']} flag")
+    for termo in termos:
+        cands = candidatas_pixabay(termo, formato, st)
+        if not cands:
+            continue
+        if GEMINI_KEY:
+            escolhida = gemini_escolhe_foto(n, cands)
+            if not escolhida:
+                log(f"Nenhuma foto combinou para '{termo}'")
+                continue
+        else:
+            escolhida = cands[0]
+        try:
+            destino = CARDS / f"_foto_{escolhida['id']}.jpg"
+            destino.write_bytes(requests.get(escolhida["url"], timeout=60).content)
+            st["fotos_usadas"] = (st.setdefault("fotos_usadas", []) + [str(escolhida["id"])])[-300:]
+            log(f"Foto escolhida para '{termo}': {escolhida['id']}")
+            return destino
+        except Exception as e:
+            log("Erro baixando foto:", e)
     return None
 
 
 def montar_card(n, formato, destino, st):
     """Tenta o card com foto; se não der, usa o card neon."""
-    termo = n.get("foto") or FOTO_PADRAO.get(n["categoria"])
-    foto = buscar_foto(termo, formato, st)
+    foto = buscar_foto(n, formato, st)
     if foto:
         try:
             gerar_card_foto(n, formato, foto, destino)
@@ -811,6 +862,7 @@ def preparar(st, lista, categoria=None, max_tentativas=6):
                 n["resumo"] = (g.get("resumo") or "").strip()
                 n["impacto"] = g.get("impacto", n["impacto"])
                 n["foto"] = (g.get("foto") or "").strip()
+                n["pais"] = (g.get("pais") or "").strip()
                 if any(parecido(n["titulo"], t) for t in st["titulos"]):
                     continue
             except Exception as e:
@@ -929,6 +981,7 @@ def rodada(teste=False):
                     n["resumo"] = (g.get("resumo") or "").strip()
                     n["impacto"] = g.get("impacto", n["impacto"])
                     n["foto"] = (g.get("foto") or "").strip()
+                    n["pais"] = (g.get("pais") or "").strip()
                 except Exception as e:
                     log("Gemini falhou (Portas Abertas):", e)
             n["categoria"] = "cristao"

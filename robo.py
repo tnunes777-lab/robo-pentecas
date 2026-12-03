@@ -46,7 +46,15 @@ def log(*a):
 
 def carregar_estado():
     if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        try:
+            return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        except Exception as e:
+            log("estado.json com problema, recuperando do GitHub:", e)
+            subprocess.run(["git", "checkout", "origin/main", "--", "estado.json"], capture_output=True)
+            try:
+                return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+            except Exception:
+                pass
     return {"postados": {}, "titulos": [], "feed_horas": [], "dias": {}}
 
 
@@ -57,7 +65,12 @@ def salvar_estado(st):
     limite = (datetime.now(timezone.utc) - timedelta(days=4)).timestamp()
     st["postados"] = {k: v for k, v in st["postados"].items() if v > limite}
     st["dias"] = dict(list(st["dias"].items())[-10:])
-    STATE_FILE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    cache = st.get("cache_fotos", {})
+    for k in sorted(cache, key=lambda k: cache[k]["quando"])[:-25]:
+        cache.pop(k, None)
+    for v in cache.values():
+        v["hits"] = v["hits"][:15]
+    STATE_FILE.write_text(json.dumps(st, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 EMOJI_RE = re.compile(
@@ -684,6 +697,25 @@ def publicar(img_url, formato, legenda=""):
     return ig("POST", f"{IG_ID}/media_publish", creation_id=cid)["id"]
 
 
+def git_sincronizar():
+    """Desfaz qualquer rebase pela metade e traz o que estiver no GitHub,
+    mantendo as nossas mudanças quando houver conflito no estado.json."""
+    subprocess.run(["git", "rebase", "--abort"], capture_output=True)
+    subprocess.run(["git", "merge", "--abort"], capture_output=True)
+    subprocess.run(["git", "checkout", "-q", "main"], capture_output=True)
+    subprocess.run(["git", "pull", "-q", "--rebase", "-X", "theirs", "origin", "main"], capture_output=True)
+
+
+def git_enviar():
+    """Envia os commits; se o GitHub tiver algo novo, sincroniza e tenta de novo."""
+    for _ in range(4):
+        if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], capture_output=True).returncode == 0:
+            return True
+        git_sincronizar()
+        time.sleep(3)
+    return False
+
+
 def subir_imagem(caminho):
     """Coloca a imagem no repositório e devolve o link público (raw do GitHub)."""
     repo = os.getenv("GITHUB_REPOSITORY")
@@ -691,7 +723,8 @@ def subir_imagem(caminho):
         raise RuntimeError("Fora do GitHub: sem como hospedar a imagem")
     subprocess.run(["git", "add", str(caminho)], check=True)
     subprocess.run(["git", "commit", "-q", "-m", f"card {caminho.name}"], check=True)
-    subprocess.run(["git", "push", "-q"], check=True)
+    if not git_enviar():
+        raise RuntimeError("Não consegui enviar a imagem para o GitHub")
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
     url = f"https://raw.githubusercontent.com/{repo}/{sha}/{caminho.relative_to(BASE).as_posix()}"
     for _ in range(10):  # espera o link ficar disponível
@@ -947,10 +980,9 @@ def rodada(teste=False):
 def salvar_no_git():
     try:
         subprocess.run(["git", "add", "-A", "estado.json", "cards"], check=False)
-        r = subprocess.run(["git", "commit", "-q", "-m", "estado"], check=False)
+        r = subprocess.run(["git", "commit", "-q", "-m", "estado"], capture_output=True)
         if r.returncode == 0:
-            subprocess.run(["git", "pull", "-q", "--rebase"], check=False)
-            subprocess.run(["git", "push", "-q"], check=False)
+            git_enviar()
     except Exception as e:
         log("Erro salvando estado:", e)
 
@@ -960,6 +992,7 @@ def continuo(minutos):
     O GitHub costuma pular horários agendados; assim o robô não depende deles."""
     fim = time.time() + minutos * 60
     while True:
+        git_sincronizar()
         try:
             rodada()
         except SystemExit:

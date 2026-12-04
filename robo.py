@@ -275,9 +275,12 @@ Notícia:
     r = None
     tentativas = [
         ("gemini-2.5-flash", {"thinkingConfig": {"thinkingBudget": 0}}),
+        ("gemini-2.0-flash", {}),
+        ("gemini-2.5-flash-lite", {"thinkingConfig": {"thinkingBudget": 0}}),
         ("gemini-flash-lite-latest", {}),
         ("gemini-flash-latest", {}),
     ]
+    erros = []
     for modelo, extra in tentativas:
         body = {"contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4, **extra}}
@@ -285,13 +288,13 @@ Notícia:
         try:
             r = requests.post(url, json=body, timeout=30)
         except Exception as e:
-            ultimo = f"{modelo}: {e.__class__.__name__}"
+            erros.append(f"{modelo}: {e.__class__.__name__}")
             continue
         if r.status_code == 200:
             break
-        ultimo = f"{modelo}: {r.status_code}"
+        erros.append(f"{modelo}: {r.status_code} {r.text[:100]}")
     else:
-        raise RuntimeError(ultimo)
+        raise RuntimeError(" | ".join(erros))
     txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
     d = json.loads(txt)
     if item.get("categoria_fixa") and d.get("categoria") != "descartar":
@@ -658,41 +661,76 @@ def gemini_escolhe_foto(n, cands):
     body = {"contents": [{"parts": partes}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0,
                                  "thinkingConfig": {"thinkingBudget": 0}}}
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_KEY}"
+    erros = []
+    for modelo in ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-lite-latest", "gemini-flash-latest"]:
+        b = dict(body)
+        if not modelo.startswith("gemini-2.5"):
+            b["generationConfig"] = {"responseMimeType": "application/json", "temperature": 0}
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_KEY}"
+        try:
+            r = requests.post(url, json=b, timeout=45)
+            if r.status_code != 200:
+                erros.append(f"{modelo}: {r.status_code} {r.text[:120]}")
+                continue
+            d = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            k = int(d.get("escolha", 0))
+            return imgs[k - 1][0] if 1 <= k <= len(imgs) else None
+        except Exception as e:
+            erros.append(f"{modelo}: {e.__class__.__name__}")
+    log("Gemini não conseguiu escolher a foto:", " | ".join(erros))
+    return "ERRO"
+
+
+def _baixar_foto(escolhida, termo, st):
     try:
-        r = requests.post(url, json=body, timeout=60)
-        d = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
-        k = int(d.get("escolha", 0))
-        return imgs[k - 1][0] if 1 <= k <= len(imgs) else None
+        destino = CARDS / f"_foto_{escolhida['id']}.jpg"
+        destino.write_bytes(requests.get(escolhida["url"], timeout=60).content)
+        st["fotos_usadas"] = (st.setdefault("fotos_usadas", []) + [str(escolhida["id"])])[-300:]
+        log(f"Foto escolhida para '{termo}': {escolhida['id']}")
+        return destino
     except Exception as e:
-        log("Gemini não conseguiu escolher a foto:", e)
+        log("Erro baixando foto:", e)
         return None
 
 
 def buscar_foto(n, formato, st):
-    """Tenta o termo da notícia; se nada servir, tenta a bandeira do país. Devolve o caminho ou None."""
-    termos = [n.get("foto") or FOTO_PADRAO.get(n["categoria"])]
+    """Sempre tenta sair com foto da web (Pixabay).
+    1) termo da notícia, conferido pelo Gemini; 2) bandeira do país; 3) se o Gemini estiver fora do ar,
+    usa a bandeira do país ou a primeira foto filtrada; 4) por último, uma foto séria da categoria."""
+    termos = []
+    if n.get("foto"):
+        termos.append(n["foto"])
     if n.get("pais"):
         termos.append(f"{n['pais']} flag")
+    padrao = FOTO_PADRAO.get(n["categoria"])
+    if padrao and padrao not in termos:
+        termos.append(padrao)
+    reserva = None  # melhor foto sem conferência, caso o Gemini falhe
     for termo in termos:
         cands = candidatas_pixabay(termo, formato, st)
         if not cands:
             continue
-        if GEMINI_KEY:
-            escolhida = gemini_escolhe_foto(n, cands)
-            if not escolhida:
-                log(f"Nenhuma foto combinou para '{termo}'")
-                continue
-        else:
-            escolhida = cands[0]
-        try:
-            destino = CARDS / f"_foto_{escolhida['id']}.jpg"
-            destino.write_bytes(requests.get(escolhida["url"], timeout=60).content)
-            st["fotos_usadas"] = (st.setdefault("fotos_usadas", []) + [str(escolhida["id"])])[-300:]
-            log(f"Foto escolhida para '{termo}': {escolhida['id']}")
-            return destino
-        except Exception as e:
-            log("Erro baixando foto:", e)
+        if not GEMINI_KEY:
+            return _baixar_foto(cands[0], termo, st)
+        escolhida = gemini_escolhe_foto(n, cands)
+        if escolhida == "ERRO":
+            # Gemini fora do ar: guarda a 1ª candidata (bandeira tem prioridade) e segue sem gastar mais chamadas
+            if reserva is None or termo.endswith(" flag"):
+                reserva = (cands[0], termo)
+            if termo.endswith(" flag"):
+                break
+            continue
+        if escolhida:
+            return _baixar_foto(escolhida, termo, st)
+        log(f"Nenhuma foto combinou para '{termo}'")
+    if reserva:
+        log("Usando foto sem conferência do Gemini")
+        return _baixar_foto(reserva[0], reserva[1], st)
+    # último recurso: foto séria da categoria, sem conferência
+    if padrao:
+        cands = candidatas_pixabay(padrao, formato, st)
+        if cands:
+            return _baixar_foto(cands[0], padrao, st)
     return None
 
 

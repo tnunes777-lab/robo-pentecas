@@ -20,10 +20,12 @@ from bs4 import BeautifulSoup
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageOps
 
 BASE = Path(__file__).parent
-CFG = json.loads((BASE / "config.json").read_text(encoding="utf-8"))
+PERFIL = os.getenv("PERFIL", "").strip()  # vazio = Os Pentecas; "tiago" = Instagram pessoal
+SUF = f"_{PERFIL}" if PERFIL else ""
+CFG = json.loads((BASE / f"config{SUF}.json").read_text(encoding="utf-8"))
 TZ = ZoneInfo(CFG["fuso"])
-STATE_FILE = BASE / "estado.json"
-CARDS = BASE / "cards"
+STATE_FILE = BASE / f"estado{SUF}.json"
+CARDS = BASE / f"cards{SUF}"
 FONT = str(BASE / "fonts" / "Montserrat.ttf")
 GRAPH = "https://graph.facebook.com/v21.0"
 IG_ID = CFG["instagram_id"]
@@ -50,7 +52,7 @@ def carregar_estado():
             return json.loads(STATE_FILE.read_text(encoding="utf-8"))
         except Exception as e:
             log("estado.json com problema, recuperando do GitHub:", e)
-            subprocess.run(["git", "checkout", "origin/main", "--", "estado.json"], capture_output=True)
+            subprocess.run(["git", "checkout", "origin/main", "--", STATE_FILE.name], capture_output=True)
             try:
                 return json.loads(STATE_FILE.read_text(encoding="utf-8"))
             except Exception:
@@ -461,12 +463,12 @@ def gerar_card(n, formato, destino):
     fy = rod + 40
     d.rectangle([0, fy, W, fy + 64], fill=(*cor, 200))
     fx = fonte(28, "Bold")
-    faixa = "  ◆  ".join(["GEOPOLÍTICA", "TECNOLOGIA", "POLÍTICA", "MUNDO CRISTÃO"] * 3)
+    faixa = "  ◆  ".join(CFG.get("faixa", ["GEOPOLÍTICA", "TECNOLOGIA", "POLÍTICA", "MUNDO CRISTÃO"]) * 3)
     d.text((-40, fy + 16), faixa, font=fx, fill=(255, 255, 255))
     agora = datetime.now(TZ).strftime("%d.%m.%Y  •  %H:%M")
     fd = fonte(30, "SemiBold")
     d.text((MX, fy + (100 if story else 84)), agora, font=fd, fill=(190, 200, 220))
-    arroba = "@ospentecasoficial"
+    arroba = CFG.get("arroba", "@ospentecasoficial")
     d.text((W - MX - d.textlength(arroba, font=fd), fy + (100 if story else 84)), arroba, font=fd, fill=(190, 200, 220))
     img.save(destino, "JPEG", quality=92)
     return destino
@@ -569,7 +571,7 @@ def gerar_card_foto(n, formato, foto, destino):
     # ---- rodapé: botão "siga" + data
     by = H - rodape_h
     fb = fonte(36, "Bold")
-    txt = "SIGA @OSPENTECASOFICIAL"
+    txt = "SIGA " + CFG.get("arroba", "@ospentecasoficial").upper()
     wb = d.textlength(txt, font=fb)
     d.rounded_rectangle([M, by, M + wb + 70, by + 84], radius=26, fill=(255, 255, 255))
     d.text((M + 35, by + 22), txt, font=fb, fill=(15, 18, 28))
@@ -1070,7 +1072,7 @@ def rodada(teste=False):
 
 def salvar_no_git():
     try:
-        subprocess.run(["git", "add", "-A", "estado.json", "cards"], check=False)
+        subprocess.run(["git", "add", "-A", STATE_FILE.name, CARDS.name], check=False)
         r = subprocess.run(["git", "commit", "-q", "-m", "estado"], capture_output=True)
         if r.returncode == 0:
             git_enviar()

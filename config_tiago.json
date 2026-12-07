@@ -1,0 +1,60 @@
+{
+  "marca": "TIAGO NUNES",
+  "instagram_id": "PREENCHER",
+  "fuso": "America/Sao_Paulo",
+  "canais_telegram": [
+    "profdanuzioneto"
+  ],
+  "rss_cristao": [
+    "https://noticias.gospelmais.com.br/feed",
+    "https://gospelprime.com.br/feed/"
+  ],
+  "stories_inicio_hora": 6,
+  "stories_fim_hora": 0,
+  "limite_seguro_por_dia": 48,
+  "max_stories_por_dia": 34,
+  "feed_horarios": {
+    "7": "geopolitica",
+    "8": "cristao",
+    "10": "geopolitica",
+    "11": "cristao",
+    "12": "geopolitica",
+    "13": "cristao",
+    "15": "geopolitica",
+    "17": "cristao",
+    "18": "geopolitica",
+    "19": "cristao",
+    "20": "geopolitica",
+    "21": "cristao"
+  },
+  "hashtags": {
+    "geopolitica": "#geopolitica #noticias #mundo #profecia",
+    "cristao": "#cristaos #igreja #evangelho #fe",
+    "politica": "#noticias",
+    "tecnologia": "#noticias"
+  },
+  "data_inicio": "2026-12-31",
+  "stories_primeira_semana": 15,
+  "rss_noticias": [
+    {
+      "url": "https://noticiabrasil.net.br/export/rss2/archive/index.xml",
+      "fonte": ""
+    },
+    {
+      "url": "https://g1.globo.com/rss/g1/mundo/",
+      "fonte": "g1",
+      "categoria": "geopolitica"
+    }
+  ],
+  "portas_abertas": {
+    "hora_story": 14,
+    "hora_feed": 16
+  },
+  "arroba": "@tiagonunesmoficial",
+  "faixa": [
+    "GEOPOLÍTICA",
+    "MUNDO CRISTÃO",
+    "PROFECIA",
+    "BÍBLIA ABERTA"
+  ]
+}

@@ -927,8 +927,10 @@ def legenda(n):
 # ---------------------------------------------------------------- rodada
 
 def intervalo_stories():
-    """Segundos entre stories, para espalhar o limite do dia das 6h à 0h30."""
-    return (18.5 * 3600) / max(1, max_stories_hoje())
+    """Segundos entre stories, para espalhar o limite do dia pela janela de horário dos stories."""
+    ini, fim = CFG["stories_inicio_hora"], CFG["stories_fim_hora"]
+    janela = ((fim - ini) % 24 or 24) + (0.5 if fim == 0 else 0)
+    return (janela * 3600) / max(1, max_stories_hoje())
 
 
 def max_stories_hoje():
@@ -1040,7 +1042,11 @@ def rodada(teste=False):
 
     # ---- STORY
     h = agora.hour
-    no_horario = h >= CFG["stories_inicio_hora"] or h < CFG["stories_fim_hora"] or (CFG["stories_fim_hora"] == 0 and h == 0 and agora.minute < 45)
+    ini, fim = CFG["stories_inicio_hora"], CFG["stories_fim_hora"]
+    if fim > ini:  # ex.: 7h às 20h no mesmo dia
+        no_horario = ini <= h < fim
+    else:  # passa da meia-noite (ex.: 6h às 0h)
+        no_horario = h >= ini or h < fim or (fim == 0 and h == 0 and agora.minute < 45)
     if not no_horario:
         log("Fora do horário dos stories")
     elif dia["stories"] >= max_stories_hoje() or usados >= limite:

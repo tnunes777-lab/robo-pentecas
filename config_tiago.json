@@ -9,8 +9,8 @@
     "https://noticias.gospelmais.com.br/feed",
     "https://gospelprime.com.br/feed/"
   ],
-  "stories_inicio_hora": 6,
-  "stories_fim_hora": 0,
+  "stories_inicio_hora": 7,
+  "stories_fim_hora": 20,
   "limite_seguro_por_dia": 48,
   "max_stories_por_dia": 34,
   "feed_horarios": {

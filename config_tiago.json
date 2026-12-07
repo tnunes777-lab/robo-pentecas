@@ -31,7 +31,8 @@
     "geopolitica": "#geopolitica #noticias #mundo #profecia",
     "cristao": "#cristaos #igreja #evangelho #fe",
     "politica": "#noticias",
-    "tecnologia": "#noticias"
+    "tecnologia": "#noticias",
+    "profecia": "#sinaisdostempos #profecia #voltadecristo #apocalipse"
   },
   "data_inicio": "2026-12-07",
   "stories_primeira_semana": 15,
@@ -52,9 +53,35 @@
   },
   "arroba": "@tiagonunesmoficial",
   "faixa": [
+    "SINAIS DOS TEMPOS",
     "GEOPOLÍTICA",
     "MUNDO CRISTÃO",
-    "PROFECIA",
-    "BÍBLIA ABERTA"
+    "PROFECIA"
+  ],
+  "assinatura": "🙏 Acompanhe os sinais dos tempos com Tiago Nunes.",
+  "fontes_profecia": [
+    {
+      "url": "https://revelandoofim.com.br/feed/",
+      "fonte": "Revelando o Fim",
+      "traduzir": false
+    },
+    {
+      "tipo": "pnw",
+      "fonte": "Prophecy News Watch"
+    },
+    {
+      "url": "https://www.raptureready.com/feed/",
+      "fonte": "Rapture Ready",
+      "traduzir": true
+    },
+    {
+      "url": "https://endtimesprophecywatch.com/feed/",
+      "fonte": "End Times Prophecy Watch",
+      "traduzir": true
+    },
+    {
+      "tipo": "scanner",
+      "fonte": "Revelation Scanner"
+    }
   ]
 }

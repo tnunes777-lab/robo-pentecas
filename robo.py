@@ -38,6 +38,7 @@ CATS = {
     "tecnologia": {"nome": "TECNOLOGIA", "cor": (142, 68, 173)},
     "politica": {"nome": "POLÍTICA • BRASIL", "cor": (30, 158, 74)},
     "cristao": {"nome": "MUNDO CRISTÃO", "cor": (212, 160, 23)},
+    "profecia": {"nome": "SINAIS DOS TEMPOS", "cor": (192, 57, 43)},
 }
 
 # ---------------------------------------------------------------- utilidades
@@ -157,6 +158,80 @@ def ler_rss(url, cristao=True, fonte_exibir="", categoria=""):
     return itens
 
 
+def _item_profecia(titulo, desc, link, quando, fonte, traduzir):
+    return {
+        "id": "prof:" + hashlib.md5(link.encode()).hexdigest()[:12],
+        "bruto": titulo + "\n" + desc,
+        "texto": limpar(titulo + "\n" + desc[:600]),
+        "links": [link],
+        "quando": quando,
+        "canal": fonte,
+        "origem": "profecia",
+        "fonte_exibir": fonte,
+        "categoria_fixa": "profecia",
+        "traduzir": traduzir,
+    }
+
+
+def ler_prophecy_news_watch(f):
+    """Prophecy News Watch não tem RSS: lê as matérias recentes da página inicial."""
+    base = "https://www.prophecynewswatch.com/"
+    html = requests.get(base, headers=UA, timeout=30).text
+    ids = []
+    for m in re.finditer(r"article\.cfm\?recent_news_id=(\d+)", html):
+        if m.group(1) not in ids:
+            ids.append(m.group(1))
+    ids = sorted(ids, key=int, reverse=True)[:6]
+    itens = []
+    for i in ids:
+        link = f"{base}article.cfm?recent_news_id={i}"
+        try:
+            s = BeautifulSoup(requests.get(link, headers=UA, timeout=30).text, "html.parser")
+            t = s.find("meta", property="og:title")
+            d = s.find("meta", property="og:description")
+            if t and t.get("content"):
+                itens.append(_item_profecia(t["content"], d.get("content", "") if d else "", link,
+                                            datetime.now(timezone.utc), f.get("fonte", ""), True))
+        except Exception as e:
+            log("Erro lendo Prophecy News Watch:", e)
+    return itens
+
+
+def ler_revelation_scanner(f):
+    """Revelation Scanner: lista em JSON de notícias ligadas às profecias."""
+    d = requests.get("https://www.revelationscanner.com/scan.json", headers=UA, timeout=30).json()
+    itens = []
+    for x in d.get("items", [])[:40]:
+        try:
+            quando = datetime.fromisoformat(x.get("firstSeen", "").replace("Z", "+00:00"))
+        except Exception:
+            continue
+        itens.append(_item_profecia(x.get("title", ""), x.get("summary", ""), x.get("url", ""), quando,
+                                    f.get("fonte", ""), True))
+    return itens
+
+
+def ler_profecia():
+    itens = []
+    for f in CFG.get("fontes_profecia", []):
+        try:
+            if f.get("tipo") == "pnw":
+                itens += ler_prophecy_news_watch(f)
+            elif f.get("tipo") == "scanner":
+                itens += ler_revelation_scanner(f)
+            else:
+                for i in ler_rss(f["url"]):
+                    titulo = i["bruto"].split("\n")[0]
+                    if re.fullmatch(r"\s*\d{1,2} \w{3,9} \d{4}\s*", titulo):  # boletim diário só com a data
+                        continue
+                    desc = i["bruto"].split("\n", 1)[1] if "\n" in i["bruto"] else ""
+                    itens.append(_item_profecia(titulo, desc, i["links"][0], i["quando"],
+                                                f.get("fonte", ""), f.get("traduzir", False)))
+        except Exception as e:
+            log("Erro lendo fonte de profecia", f.get("url") or f.get("tipo"), e)
+    return itens
+
+
 def ler_portas_abertas():
     """Últimas notícias do site da Portas Abertas (o Telegram deles está parado)."""
     base = CFG.get("portas_abertas_url", "https://portasabertas.org.br/noticias")
@@ -249,19 +324,21 @@ def classificar_simples(item):
         fonte = m.group(1).strip()
         titulo = titulo[: m.start()].strip()
     # no modo simples não copiamos o texto das matérias dos sites (só a manchete)
-    resumo = "" if item["origem"].startswith("rss") or item["origem"] == "portas" else " ".join(linhas[1:])[:220]
+    resumo = "" if item["origem"].startswith("rss") or item["origem"] in ("portas", "profecia") else " ".join(linhas[1:])[:220]
     if item["origem"] in ("rss", "portas"):
         fonte = item["canal"].replace("noticias.", "")
     return {"categoria": cat, "impacto": impacto, "titulo": titulo, "resumo": resumo, "fonte": fonte}
 
 
 def classificar_gemini(item):
-    prompt = f"""Você edita notícias para o Instagram cristão "Os Pentecas".
+    prompt = f"""Você edita notícias para o Instagram cristão "{CFG['marca'].title()}".
 Leia a notícia abaixo e responda SÓ um JSON com:
 - "categoria": "geopolitica" (mundo, guerras, economia mundial), "tecnologia" (IA, hackers, apps, big techs),
-  "politica" (política do Brasil), "cristao" (igreja, cristãos, perseguição, Israel com viés religioso)
+  "politica" (política do Brasil), "cristao" (igreja, cristãos, perseguição, Israel com viés religioso),
+  "profecia" (sinais dos tempos, profecia bíblica, volta de Cristo, arrebatamento, fim dos tempos)
   ou "descartar" (propaganda, esporte, fofoca, curso, evento pago, assunto sem importância)
 - "impacto": 0 a 10 (10 = guerra, ataque, decisão histórica; 2 = curiosidade)
+- IMPORTANTE: escreva título e resumo SEMPRE em português do Brasil, com acentos corretos. Se a notícia estiver em inglês ou outro idioma, TRADUZA.
 - "titulo": manchete REESCRITA com suas palavras, em português, máx 90 caracteres, sem emoji, informativa e neutra
 - "resumo": 1 ou 2 frases REESCRITAS explicando o fato e por que importa, máx 220 caracteres. Não invente nada que não esteja no texto.
 - "fonte": veículo citado no texto (ex.: "Folha", "Reuters") ou "" se não houver
@@ -855,9 +932,10 @@ def coletar():
                               categoria=(f.get("categoria", "") if isinstance(f, dict) else ""))
         except Exception as e:
             log("Erro lendo RSS", u, e)
+    itens += ler_profecia()
     agora = datetime.now(timezone.utc)
     def recente(i):
-        horas = 48 if i["origem"] == "rss" else 18
+        horas = 48 if i["origem"] in ("rss", "rss_noticia", "profecia") else 18
         return i["quando"] >= agora - timedelta(hours=horas)
     return [i for i in itens if recente(i) and not eh_lixo(i)]
 
@@ -896,7 +974,9 @@ def preparar(st, lista, categoria=None, max_tentativas=6):
                 if g.get("categoria") == "descartar":
                     log("Gemini descartou:", n["titulo"][:60])
                     continue
-                if g.get("categoria") in CATS and (not categoria or g["categoria"] == categoria):
+                if i.get("categoria_fixa") == "profecia":
+                    pass  # fica como SINAIS DOS TEMPOS
+                elif g.get("categoria") in CATS and (not categoria or g["categoria"] == categoria):
                     n["categoria"] = g["categoria"]
                 n["titulo"] = (g.get("titulo") or n["titulo"]).strip()
                 n["resumo"] = (g.get("resumo") or "").strip()
@@ -906,7 +986,13 @@ def preparar(st, lista, categoria=None, max_tentativas=6):
                 if any(parecido(n["titulo"], t) for t in st["titulos"]):
                     continue
             except Exception as e:
+                if i.get("traduzir"):
+                    log("Gemini falhou e a notícia é em inglês; pulando para não postar em inglês:", e)
+                    st["postados"].pop(i["id"], None)  # tenta de novo na próxima rodada
+                    continue
                 log("Gemini falhou, usando texto original:", e)
+        elif i.get("traduzir"):
+            continue  # sem Gemini não há tradução
         n["id"] = i["id"]
         n["fonte_exibir"] = i.get("fonte_exibir", "")
         return n
@@ -920,7 +1006,7 @@ def legenda(n):
         partes += ["", n["resumo"]]
     if n.get("fonte_exibir"):
         partes += ["", f"Fonte: {n['fonte_exibir']}"]
-    partes += ["", "🙏 Acompanhe os sinais dos tempos com o Os Pentecas.", "", tags]
+    partes += ["", CFG.get("assinatura", "🙏 Acompanhe os sinais dos tempos com o Os Pentecas."), "", tags]
     return "\n".join(p for p in partes if p is not None).strip()
 
 
@@ -1054,8 +1140,14 @@ def rodada(teste=False):
     elif time.time() - st.get("ultimo_story", 0) < intervalo_stories() - 120:
         log("Ainda cedo para o próximo story (espalhando ao longo do dia)")
     else:
-        lista = [i for i in candidatos(st, itens) if i["origem"] in ("telegram", "rss_noticia")]
-        n = preparar(st, lista)
+        comuns = [i for i in candidatos(st, itens) if i["origem"] in ("telegram", "rss_noticia")]
+        prof = [i for i in candidatos(st, itens) if i["origem"] == "profecia"]
+        if prof and not st.get("ultimo_foi_profecia"):
+            n = preparar(st, prof) or preparar(st, comuns)
+        else:
+            n = preparar(st, comuns) or preparar(st, prof)
+        if n:
+            st["ultimo_foi_profecia"] = n["id"].startswith("prof:")
         if n:
             caminho = CARDS / f"story_{agora:%Y%m%d_%H%M}.jpg"
             montar_card(n, "story", caminho, st)

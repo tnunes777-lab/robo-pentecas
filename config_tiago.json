@@ -62,26 +62,26 @@
   "fontes_profecia": [
     {
       "url": "https://revelandoofim.com.br/feed/",
-      "fonte": "Revelando o Fim",
+      "fonte": "",
       "traduzir": false
     },
     {
       "tipo": "pnw",
-      "fonte": "Prophecy News Watch"
+      "fonte": ""
     },
     {
       "url": "https://www.raptureready.com/feed/",
-      "fonte": "Rapture Ready",
+      "fonte": "",
       "traduzir": true
     },
     {
       "url": "https://endtimesprophecywatch.com/feed/",
-      "fonte": "End Times Prophecy Watch",
+      "fonte": "",
       "traduzir": true
     },
     {
       "tipo": "scanner",
-      "fonte": "Revelation Scanner"
+      "fonte": ""
     }
   ]
 }

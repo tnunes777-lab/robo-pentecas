@@ -39,7 +39,13 @@ CATS = {
     "politica": {"nome": "POLÍTICA • BRASIL", "cor": (30, 158, 74)},
     "cristao": {"nome": "MUNDO CRISTÃO", "cor": (212, 160, 23)},
     "profecia": {"nome": "SINAIS DOS TEMPOS", "cor": (192, 57, 43)},
+    "mercado": {"nome": "MERCADO FINANCEIRO", "cor": (22, 160, 133)},
 }
+
+MERCADO_CHAVES = ["ibovespa", "dólar", "dolar", "bolsa", "wall street", "fed ", "federal reserve", "juros", "selic",
+                  "china", "europa", "bce", "rússia", "russia", "petróleo", "petroleo", "s&p", "nasdaq", "dow jones",
+                  "banco central", "inflação", "inflacao", "pib", "tarifa", "ouro", "bitcoin", "estados unidos", "eua",
+                  "mercado", "recessão", "euro", "yuan", "rublo", "commodities", "fiscal"]
 
 # ---------------------------------------------------------------- utilidades
 
@@ -232,6 +238,62 @@ def ler_profecia():
     return itens
 
 
+def ler_capital_agora(f):
+    """Capital Agora: lista de notícias pelo sitemap e título/resumo pela própria página.
+    O site usa proteção contra robôs; se bloquear, simplesmente não traz nada."""
+    xml = requests.get("https://capitalagora.com.br/sitemap-noticias.xml", headers=UA, timeout=30).text
+    links = re.findall(r"<loc>([^<]+/noticia/[^<]+)</loc>", xml)[:12]
+    itens = []
+    for link in links:
+        r = requests.get(link, headers=UA, timeout=30)
+        if r.status_code != 200:
+            log("Capital Agora bloqueou a leitura das notícias (código", r.status_code, ")")
+            break
+        s = BeautifulSoup(r.text, "html.parser")
+        t = s.find("meta", property="og:title")
+        d = s.find("meta", property="og:description")
+        if t and t.get("content"):
+            itens.append(_item_mercado(t["content"], d.get("content", "") if d else "", link,
+                                       datetime.now(timezone.utc), f.get("fonte", "")))
+    return itens
+
+
+def _item_mercado(titulo, desc, link, quando, fonte):
+    return {
+        "id": "merc:" + hashlib.md5(link.encode()).hexdigest()[:12],
+        "bruto": titulo + "\n" + desc,
+        "texto": limpar(titulo + "\n" + desc[:600]),
+        "links": [link],
+        "quando": quando,
+        "canal": fonte,
+        "origem": "mercado",
+        "fonte_exibir": fonte,
+        "categoria_fixa": "mercado",
+    }
+
+
+def ler_mercado():
+    itens = []
+    for f in CFG.get("fontes_mercado", []):
+        try:
+            if f.get("tipo") == "capitalagora":
+                itens += ler_capital_agora(f)
+            else:
+                for i in ler_rss(f["url"]):
+                    titulo = i["bruto"].split("\n")[0]
+                    desc = i["bruto"].split("\n", 1)[1] if "\n" in i["bruto"] else ""
+                    itens.append(_item_mercado(titulo, desc, i["links"][0], i["quando"], f.get("fonte", "")))
+        except Exception as e:
+            log("Erro lendo fonte de mercado", f.get("url") or f.get("tipo"), e)
+    # as principais primeiro: mais palavras de mercado mundial no título
+    def peso(i):
+        t = " " + i["texto"].lower() + " "
+        return sum(1 for k in MERCADO_CHAVES if k in t)
+    itens = [i for i in itens if peso(i) >= 1]
+    itens.sort(key=peso, reverse=True)
+    return itens
+
+
 def ler_portas_abertas():
     """Últimas notícias do site da Portas Abertas (o Telegram deles está parado)."""
     base = CFG.get("portas_abertas_url", "https://portasabertas.org.br/noticias")
@@ -324,7 +386,7 @@ def classificar_simples(item):
         fonte = m.group(1).strip()
         titulo = titulo[: m.start()].strip()
     # no modo simples não copiamos o texto das matérias dos sites (só a manchete)
-    resumo = "" if item["origem"].startswith("rss") or item["origem"] in ("portas", "profecia") else " ".join(linhas[1:])[:220]
+    resumo = "" if item["origem"].startswith("rss") or item["origem"] in ("portas", "profecia", "mercado") else " ".join(linhas[1:])[:220]
     if item["origem"] in ("rss", "portas"):
         fonte = item["canal"].replace("noticias.", "")
     return {"categoria": cat, "impacto": impacto, "titulo": titulo, "resumo": resumo, "fonte": fonte}
@@ -335,7 +397,9 @@ def classificar_gemini(item):
 Leia a notícia abaixo e responda SÓ um JSON com:
 - "categoria": "geopolitica" (mundo, guerras, economia mundial), "tecnologia" (IA, hackers, apps, big techs),
   "politica" (política do Brasil), "cristao" (igreja, cristãos, perseguição, Israel com viés religioso),
-  "profecia" (sinais dos tempos, profecia bíblica, volta de Cristo, arrebatamento, fim dos tempos)
+  "profecia" (sinais dos tempos, profecia bíblica, volta de Cristo, arrebatamento, fim dos tempos),
+  "mercado" (grandes notícias do mercado financeiro: bolsas, dólar, juros, petróleo, economia dos EUA, China, Brasil, Europa, Rússia;
+  notícia de uma empresa pequena, promoção de produto ou dica de investimento = "descartar")
   ou "descartar" (propaganda, esporte, fofoca, curso, evento pago, assunto sem importância)
 - "impacto": 0 a 10 (10 = guerra, ataque, decisão histórica; 2 = curiosidade)
 - IMPORTANTE: escreva título e resumo SEMPRE em português do Brasil, com acentos corretos. Se a notícia estiver em inglês ou outro idioma, TRADUZA.
@@ -933,9 +997,10 @@ def coletar():
         except Exception as e:
             log("Erro lendo RSS", u, e)
     itens += ler_profecia()
+    itens += ler_mercado()
     agora = datetime.now(timezone.utc)
     def recente(i):
-        horas = 48 if i["origem"] in ("rss", "rss_noticia", "profecia") else 18
+        horas = 48 if i["origem"] in ("rss", "rss_noticia", "profecia") else (24 if i["origem"] == "mercado" else 18)
         return i["quando"] >= agora - timedelta(hours=horas)
     return [i for i in itens if recente(i) and not eh_lixo(i)]
 
@@ -974,8 +1039,8 @@ def preparar(st, lista, categoria=None, max_tentativas=6):
                 if g.get("categoria") == "descartar":
                     log("Gemini descartou:", n["titulo"][:60])
                     continue
-                if i.get("categoria_fixa") == "profecia":
-                    pass  # fica como SINAIS DOS TEMPOS
+                if i.get("categoria_fixa") in ("profecia", "mercado"):
+                    pass  # mantém SINAIS DOS TEMPOS / MERCADO FINANCEIRO
                 elif g.get("categoria") in CATS and (not categoria or g["categoria"] == categoria):
                     n["categoria"] = g["categoria"]
                 n["titulo"] = (g.get("titulo") or n["titulo"]).strip()
@@ -1142,7 +1207,16 @@ def rodada(teste=False):
     else:
         comuns = [i for i in candidatos(st, itens) if i["origem"] in ("telegram", "rss_noticia")]
         prof = [i for i in candidatos(st, itens) if i["origem"] == "profecia"]
-        if prof and not st.get("ultimo_foi_profecia"):
+        merc = [i for i in candidatos(st, itens) if i["origem"] == "mercado"]
+        devidas = sum(1 for hh in CFG.get("mercado_horas", []) if h >= hh)
+        n = None
+        if merc and dia.get("mercado", 0) < devidas:
+            n = preparar(st, merc)
+            if n:
+                n["_mercado"] = True
+        if n:
+            pass
+        elif prof and not st.get("ultimo_foi_profecia"):
             n = preparar(st, prof) or preparar(st, comuns)
         else:
             n = preparar(st, comuns) or preparar(st, prof)
@@ -1155,6 +1229,8 @@ def rodada(teste=False):
                 url = subir_imagem(caminho)
                 pid = publicar(url, "story")
                 log("STORY publicado:", pid, n["titulo"])
+                if n.get("_mercado"):
+                    dia["mercado"] = dia.get("mercado", 0) + 1
                 st["ultimo_story"] = time.time()
                 st["titulos"].append(n["titulo"])
                 dia["stories"] += 1

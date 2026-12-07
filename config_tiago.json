@@ -32,7 +32,8 @@
     "cristao": "#cristaos #igreja #evangelho #fe",
     "politica": "#noticias",
     "tecnologia": "#noticias",
-    "profecia": "#sinaisdostempos #profecia #voltadecristo #apocalipse"
+    "profecia": "#sinaisdostempos #profecia #voltadecristo #apocalipse",
+    "mercado": "#mercadofinanceiro #economia #bolsa #dolar"
   },
   "data_inicio": "2026-12-07",
   "stories_primeira_semana": 15,
@@ -83,5 +84,28 @@
       "tipo": "scanner",
       "fonte": ""
     }
+  ],
+  "fontes_mercado": [
+    {
+      "tipo": "capitalagora",
+      "fonte": ""
+    },
+    {
+      "url": "https://www.moneytimes.com.br/feed/",
+      "fonte": ""
+    },
+    {
+      "url": "https://g1.globo.com/rss/g1/economia/",
+      "fonte": "g1"
+    },
+    {
+      "url": "https://www.infomoney.com.br/feed/",
+      "fonte": "InfoMoney"
+    }
+  ],
+  "mercado_horas": [
+    9,
+    13,
+    17
   ]
 }

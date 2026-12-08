@@ -442,6 +442,39 @@ Notícia:
     d = json.loads(txt)
     if item.get("categoria_fixa") and d.get("categoria") != "descartar":
         d["categoria"] = item["categoria_fixa"]
+    if d.get("categoria") != "descartar" and sem_acento(d.get("titulo", "") + " " + d.get("resumo", "")):
+        d = corrigir_acentos(d)
+    return d
+
+
+def sem_acento(t):
+    """True quando um texto em português veio sem nenhum acento (o Gemini às vezes faz isso)."""
+    if len(t) < 40 or re.search(r"[áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ]", t):
+        return False
+    return bool(re.search(r"\b(nao|sao|ja|apos|tambem|ate|esta|pais|paises|alem)\b|coes\b|cao\b|oes\b", t, re.I))
+
+
+def corrigir_acentos(d):
+    """Pede ao Gemini só para acentuar o título e o resumo; se falhar, devolve como estava."""
+    prompt = ("Corrija SÓ a acentuação deste texto em português do Brasil (á, ã, ç, é, ê, í, ó, õ, ú), sem mudar as palavras. "
+              'Responda só um JSON {"titulo": "...", "resumo": "..."}.\n\n'
+              + json.dumps({"titulo": d.get("titulo", ""), "resumo": d.get("resumo", "")}, ensure_ascii=False))
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+    for modelo in ["gemini-2.0-flash", "gemini-flash-lite-latest", "gemini-2.5-flash"]:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_KEY}"
+            r = requests.post(url, json=body, timeout=30)
+            if r.status_code != 200:
+                continue
+            c = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            if c.get("titulo") and not sem_acento(c["titulo"] + " " + c.get("resumo", "")):
+                log("Acentos corrigidos:", c["titulo"])
+                d["titulo"], d["resumo"] = c["titulo"], c.get("resumo", d.get("resumo", ""))
+                return d
+        except Exception:
+            continue
+    log("Não consegui corrigir os acentos:", d.get("titulo"))
     return d
 
 

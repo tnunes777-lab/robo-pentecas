@@ -257,7 +257,7 @@ def escurecer(foto, w, h):
     camada = Image.new("RGB", (w, h), (8, 6, 16))
     y = np.linspace(0, 1, h)[:, None]
     alfa = (0.38 + 0.30 * np.exp(-((y - 0.45) ** 2) / 0.06)) * np.ones((1, w))
-    alfa[int(h * 0.85):] += 0.15
+    alfa = alfa + 0.18 * np.clip((y - 0.72) / 0.2, 0, 1) ** 2  # escurece o rodapé aos poucos, sem faixa
     m = Image.fromarray((np.clip(alfa, 0, 0.85) * 255).astype(np.uint8))
     return Image.composite(camada, fundo, m)
 
@@ -352,7 +352,7 @@ def video(tema, v, frase, fundo_mp4, destino, dur=12):
     # véu escuro igual ao das imagens
     y = np.linspace(0, 1, H)[:, None]
     alfa = (0.38 + 0.30 * np.exp(-((y - 0.45) ** 2) / 0.06)) * np.ones((1, W))
-    alfa[int(H * 0.85):] += 0.15
+    alfa = alfa + 0.18 * np.clip((y - 0.72) / 0.2, 0, 1) ** 2
     veu = np.zeros((H, W, 4), np.uint8); veu[..., :3] = (8, 6, 16); veu[..., 3] = (np.clip(alfa, 0, 0.85) * 255).astype(np.uint8)
     pngs = [pasta / f"_veu_{destino.stem}.png"]
     Image.fromarray(veu, "RGBA").save(pngs[0])

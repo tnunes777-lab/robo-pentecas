@@ -690,7 +690,11 @@ def rodada():
             log("Limite do Instagram perto do fim; pulando")
             break
         try:
-            arq, legenda, v = produzir(slot["tipo"], st, CARDS, agora)
+            if slot.get("arquivo"):  # vídeo/imagem já pronto (ex.: amostra aprovada pelo Tiago)
+                arq, legenda = BASE / slot["arquivo"], slot.get("legenda", "") + hashtags()
+                v = {"ref": slot["arquivo"]}
+            else:
+                arq, legenda, v = produzir(slot["tipo"], st, CARDS, agora)
             url = subir(arq)
             pid = publicar(url, slot["tipo"], legenda)
             log(f"{slot['tipo'].upper()} publicado: {pid} {v['ref']}")

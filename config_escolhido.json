@@ -61,5 +61,15 @@
       "hora": "21:00",
       "tipo": "feed"
     }
+  ],
+  "avulsos": [
+    {
+      "quando": "2026-12-11 23:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "quando": "2026-12-11 23:22",
+      "tipo": "story_video"
+    }
   ]
 }

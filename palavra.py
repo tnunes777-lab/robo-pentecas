@@ -35,13 +35,13 @@ TITULOS = {"fé": "FÉ", "prosperidade": "PROSPERIDADE", "força": "FORÇA", "al
 
 # fotos reais por tema (Pixabay): só paisagem, céu, luz — nunca pessoas
 FOTOS = {
-    "fé": ["light rays clouds", "sunbeams sky", "cross sunset hill", "mountain sunrise light"],
+    "fé": ["open bible", "bible reading light", "cross sunset hill", "light rays clouds"],
     "prosperidade": ["wheat field sunset", "green valley river", "golden field sunlight", "orchard trees sunlight"],
     "força": ["eagle flying sky", "mountain peak sunrise", "waterfall rocks", "lion rock sunset"],
     "alegria": ["sunflower field", "spring flowers sunlight", "colorful sunrise sky", "meadow flowers"],
     "libertação": ["open sky clouds", "sea horizon sunrise", "bird flying sky", "road horizon sunrise"],
 }
-FOTO_PADRAO = ["sunrise clouds", "sky light rays", "mountains sunrise", "sea sunset", "calm lake mountains", "forest sunbeams"]
+FOTO_PADRAO = ["open bible", "bible candle", "sky light rays", "mountains sunrise", "sea sunset", "dark clouds light"]
 PROIBIDAS = {"woman", "man", "girl", "boy", "people", "person", "child", "model", "portrait", "face", "couple",
              "bikini", "fashion", "baby", "family", "dog", "cat", "car", "text", "halloween", "skull", "party", "money"}
 FRASES = {
@@ -184,7 +184,7 @@ def buscar_foto(tema, st):
 
 
 VIDEOS = {
-    "fé": ["sky clouds sunbeams", "sunrise clouds timelapse", "light rays clouds"],
+    "fé": ["bible pages", "candle flame", "sky clouds sunbeams", "light rays clouds"],
     "prosperidade": ["wheat field wind", "golden field sunset", "green field wind"],
     "força": ["waterfall", "mountain clouds", "ocean waves rocks"],
     "alegria": ["sunflowers", "flowers wind sunlight", "sunrise sky colorful"],
@@ -252,54 +252,42 @@ def quebrar(texto, f, largura, d):
 
 
 def escurecer(foto, w, h):
-    """Escurece a foto para o texto branco aparecer bem."""
+    """Estilo do @escolhidorei: foto quase em preto e branco, bem escura, para a letra fina branca aparecer."""
     fundo = cobrir(foto, w, h)
-    camada = Image.new("RGB", (w, h), (8, 6, 16))
-    y = np.linspace(0, 1, h)[:, None]
-    alfa = (0.38 + 0.30 * np.exp(-((y - 0.45) ** 2) / 0.06)) * np.ones((1, w))
-    alfa = alfa + 0.18 * np.clip((y - 0.72) / 0.2, 0, 1) ** 2  # escurece o rodapé aos poucos, sem faixa
-    m = Image.fromarray((np.clip(alfa, 0, 0.85) * 255).astype(np.uint8))
-    return Image.composite(camada, fundo, m)
+    cinza = fundo.convert("L").convert("RGB")
+    fundo = Image.blend(fundo, cinza, 0.75)
+    return Image.blend(fundo, Image.new("RGB", (w, h), (6, 6, 8)), 0.70)
 
 
 def camadas_texto(tema, v, frase, w, h):
-    """Quatro camadas transparentes (tema, frase grande, referência, @) para animar no vídeo."""
+    """Três camadas transparentes no estilo do perfil: frase entre aspas (letra fina), versículo e @escolhidorei."""
     esc = w / 1080
-    dourado = (255, 214, 140, 255)
+    branco = (238, 238, 238, 255)
     def nova():
         return Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    L = []
-    tam = 84
+    texto = "\u201c" + frase.strip().rstrip(".") + "\u201d"
+    tam = 88
     while True:
-        ff = fonte(int(tam * esc), 800)
-        linhas = quebrar(frase, ff, 920 * esc, ImageDraw.Draw(nova()))
-        if len(linhas) * tam * 1.28 <= h * 0.40 or tam <= 54:
+        ff = fonte(int(tam * esc), 300)
+        linhas = quebrar(texto, ff, 960 * esc, ImageDraw.Draw(nova()))
+        if len(linhas) * tam * 1.22 <= h * 0.32 or tam <= 52:
             break
         tam -= 4
-    passo = int(tam * esc * 1.28)
-    topo = int(h * 0.46 - len(linhas) * passo / 2)
-    # tema
-    a = nova(); d = ImageDraw.Draw(a); f = fonte(int(40 * esc), 700); t = TITULOS.get(tema, "PALAVRA DE FÉ")
-    d.text(((w - d.textlength(t, font=f)) / 2, topo - 120 * esc), t, font=f, fill=dourado)
-    d.line([(w / 2 - 60 * esc, topo - 55 * esc), (w / 2 + 60 * esc, topo - 55 * esc)], fill=dourado, width=max(2, int(4 * esc)))
-    L.append(a)
-    # frase grande
+    passo = int(tam * esc * 1.22)
+    topo = int(h * 0.44 - len(linhas) * passo / 2)
+    L = []
     a = nova(); d = ImageDraw.Draw(a); y = topo
     for ln in linhas:
         lw = d.textlength(ln, font=ff)
-        d.text(((w - lw) / 2 + 4, y + 4), ln, font=ff, fill=(0, 0, 0, 160))
-        d.text(((w - lw) / 2, y), ln, font=ff, fill=(255, 255, 255, 255))
+        d.text(((w - lw) / 2, y), ln, font=ff, fill=branco)
         y += passo
     L.append(a)
-    # versículo de apoio (referência)
-    a = nova(); d = ImageDraw.Draw(a); f = fonte(int(40 * esc), 600); t = v["ref"]
-    d.text(((w - d.textlength(t, font=f)) / 2, y + 40 * esc), t, font=f, fill=dourado)
+    a = nova(); d = ImageDraw.Draw(a); f = fonte(int(76 * esc), 300); t = v["ref"]
+    yr = y + 60 * esc
+    d.text(((w - d.textlength(t, font=f)) / 2, yr), t, font=f, fill=branco)
     L.append(a)
-    # @
-    a = nova(); d = ImageDraw.Draw(a); f = fonte(int(38 * esc), 800); t = CFG["arroba"].upper()
-    tw = d.textlength(t, font=f); yb = h - 220 * esc
-    d.rounded_rectangle([(w - tw) / 2 - 40 * esc, yb, (w + tw) / 2 + 40 * esc, yb + 80 * esc], radius=int(40 * esc), fill=(255, 255, 255, 235))
-    d.text(((w - tw) / 2, yb + 17 * esc), t, font=f, fill=(30, 20, 40, 255))
+    a = nova(); d = ImageDraw.Draw(a); f = fonte(int(46 * esc), 700); t = CFG["arroba"]
+    d.text(((w - d.textlength(t, font=f)) / 2, yr + 150 * esc), t, font=f, fill=(255, 255, 255, 255))
     L.append(a)
     return L
 
@@ -349,24 +337,21 @@ def video(tema, v, frase, fundo_mp4, destino, dur=12):
     """Vídeo 9:16: filmagem real de fundo (cortada no centro), escurecida, com o texto entrando aos poucos e trilha calma."""
     pasta = destino.parent
     L = camadas_texto(tema, v, frase, W, H)
-    # véu escuro igual ao das imagens
-    y = np.linspace(0, 1, H)[:, None]
-    alfa = (0.38 + 0.30 * np.exp(-((y - 0.45) ** 2) / 0.06)) * np.ones((1, W))
-    alfa = alfa + 0.18 * np.clip((y - 0.72) / 0.2, 0, 1) ** 2
-    veu = np.zeros((H, W, 4), np.uint8); veu[..., :3] = (8, 6, 16); veu[..., 3] = (np.clip(alfa, 0, 0.85) * 255).astype(np.uint8)
+    # véu escuro igual ao das imagens + tira quase toda a cor
+    veu = Image.new("RGBA", (W, H), (6, 6, 8, int(255 * 0.70)))
     pngs = [pasta / f"_veu_{destino.stem}.png"]
-    Image.fromarray(veu, "RGBA").save(pngs[0])
+    veu.save(pngs[0])
     for i, c in enumerate(L):
         p = pasta / f"_txt{i}_{destino.stem}.png"; c.save(p); pngs.append(p)
     trilha = destino.with_suffix(".wav")
     musica(trilha, dur, destino.name)
-    inicio = [0.3, 1.0, 4.0, 5.2]
+    inicio = [0.5, 2.6, 3.6]
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(fundo_mp4)]
     for p in pngs:
         cmd += ["-loop", "1", "-i", str(p)]
     cmd += ["-i", str(trilha)]
     f = [f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps=30,"
-         f"trim=0:{dur},setpts=PTS-STARTPTS,format=rgba[b0]"]
+         f"trim=0:{dur},setpts=PTS-STARTPTS,hue=s=0.25,format=rgba[b0]"]
     f.append(f"[1:v]format=rgba,trim=0:{dur}[veu]")
     f.append("[b0][veu]overlay=0:0[b1]")
     ult = "b1"
@@ -491,10 +476,15 @@ def rodada():
     agora = datetime.now(TZ)
     hoje = agora.date().isoformat()
     feitos = st["feitos"].setdefault(hoje, [])
+    slots = []
     for slot in CFG["agenda"]:
         hh, mm = map(int, slot["hora"].split(":"))
-        quando = agora.replace(hour=hh, minute=mm, second=0, microsecond=0)
-        chave = f"{slot['hora']}-{slot['tipo']}"
+        slots.append((agora.replace(hour=hh, minute=mm, second=0, microsecond=0), f"{slot['hora']}-{slot['tipo']}", slot))
+    for av in CFG.get("avulsos", []):  # pedidos pontuais: {"quando": "2026-12-11 23:05", "tipo": "story_imagem"}
+        q = datetime.strptime(av["quando"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
+        if q.date() == agora.date():
+            slots.append((q, f"avulso-{av['quando']}-{av['tipo']}", av))
+    for quando, chave, slot in slots:
         if chave in feitos or agora < quando - timedelta(minutes=2) or agora - quando > timedelta(hours=2):
             continue
         if uso_do_dia() >= CFG.get("limite_seguro_por_dia", 48):
@@ -530,6 +520,10 @@ def continuo(minutos):
         salvar_no_git()
         agora = datetime.now(TZ)
         prox = agora.replace(second=0, microsecond=0) + timedelta(minutes=30 - agora.minute % 30)
+        for av in CFG.get("avulsos", []):
+            q = datetime.strptime(av["quando"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
+            if agora < q < prox:
+                prox = q
         espera = (prox - agora).total_seconds()
         if time.time() + espera > fim:
             log("Fim do turno, chamando o próximo")

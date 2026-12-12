@@ -369,6 +369,183 @@ def video(tema, v, frase, fundo_mp4, destino, dur=12):
     return destino
 
 
+# ---------------------------------------------------------------- vídeo narrado (estilo reflexão, voz marcante)
+FONTE_MAO = BASE / "fonts" / "Caveat-Bold.ttf"
+VOZ = "pt-BR-AntonioNeural"
+VIDEOS_CLIMA = ["rain city night", "rain window", "storm clouds", "rain road night", "foggy forest",
+                "dark clouds timelapse", "rain street", "night lake fog", "sunset clouds dark"]
+ROTEIROS = [
+    ["Deus não tá dizendo que vai ser fácil.", "Ele tá dizendo que você não vai sozinho.", "Cada lágrima que caiu,", "Ele guardou.", "Levanta a cabeça.", "O seu tempo vai chegar."],
+    ["Vai ter dias difíceis.", "Vai ter noites longas.", "Mas não troque a sua fé", "por um momento de dor.", "Quem prometeu é fiel."],
+    ["Você chorou em silêncio,", "achando que ninguém viu.", "Mas o céu viu.", "E Deus está trabalhando", "no que você ainda não enxerga."],
+    ["Não é o fim.", "É só o começo do que Deus vai fazer.", "O que te derrubou", "vai virar testemunho.", "Pode acreditar."],
+    ["Tem coisa que só a oração resolve.", "Dobra o joelho.", "Entrega o peso.", "E deixa Deus agir", "do jeito Dele, no tempo Dele."],
+]
+
+
+def gemini_roteiro(tema, st):
+    """Roteiro curto e emocionante (5 a 7 frases curtas) para narração + legenda."""
+    if GEMINI_KEY:
+        prompt = f"""Você escreve roteiros de vídeos curtos de reflexão cristã para o Instagram {CFG['arroba']} (195 mil seguidores).
+Tema: {tema}. Estilo: frases curtas, fortes e emocionantes, falando direto com a pessoa (você), como uma pregação curta
+em tom de desabafo e esperança. Exemplo de ritmo: "Deus não tá dizendo que vai ser fácil." / "Ele tá dizendo que você não vai sozinho."
+Responda SÓ um JSON em português do Brasil, com acentos corretos:
+- "linhas": lista de 5 a 7 frases curtas (no máximo 9 palavras cada), que juntas formam uma mensagem completa de 15 a 25 segundos.
+- "legenda": legenda do Reels com 3 a 4 linhas curtas, terminando pedindo para comentar "Amém" ou marcar alguém. 1 ou 2 emojis.
+Nada de "lei da atração", promessa de dinheiro fácil ou nomes de pessoas. Não repita: {st['frases'][-10:]}"""
+        body = {"contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.95}}
+        for modelo in ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-lite-latest", "gemini-flash-latest"]:
+            b = json.loads(json.dumps(body))
+            if modelo.startswith("gemini-2.5"):
+                b["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_KEY}",
+                                  json=b, timeout=40)
+                if r.status_code != 200:
+                    continue
+                d = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+                linhas = [l.strip().strip('"') for l in d.get("linhas", []) if l.strip()]
+                if 4 <= len(linhas) <= 8 and all(len(l) <= 70 for l in linhas) and re.search(r"[áâãéêíóôõúç]", " ".join(linhas)):
+                    st["frases"].append(linhas[0])
+                    return linhas, d.get("legenda", "").strip()
+            except Exception:
+                continue
+        log("Gemini não fez o roteiro; usando roteiro reserva")
+    livres = [r for r in ROTEIROS if r[0] not in st["frases"][-8:]] or ROTEIROS
+    linhas = random.choice(livres)
+    st["frases"].append(linhas[0])
+    leg = " ".join(linhas[:2]) + "\n\nSe essa palavra é pra você, comente \"Amém\" e marque alguém que precisa ouvir isso hoje 🙏"
+    return linhas, leg
+
+
+def narrar(linhas, pasta, nome):
+    """Narra cada frase com a voz Antonio (grave, pausada) e junta tudo. Devolve (arquivo, [(início, fim), ...])."""
+    import asyncio, edge_tts
+    partes, tempos, t = [], [], 0.6
+    pausa = 0.45
+    for i, l in enumerate(linhas):
+        mp3 = pasta / f"_voz{i}_{nome}.mp3"
+        async def falar(texto=l, destino=mp3):
+            await edge_tts.Communicate(texto, VOZ, rate="-12%", pitch="-8Hz").save(str(destino))
+        asyncio.run(falar())
+        d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                           "-of", "csv=p=0", str(mp3)]).decode().strip())
+        tempos.append((t, t + d))
+        partes.append(mp3)
+        t += d + pausa
+    # junta: silêncio inicial + falas com pausas
+    voz = pasta / f"_voz_{nome}.wav"
+    filtros, entradas = [], []
+    for i, (p, (a, _)) in enumerate(zip(partes, tempos)):
+        entradas += ["-i", str(p)]
+        filtros.append(f"[{i}:a]adelay={int(a * 1000)}|{int(a * 1000)},aresample=44100[a{i}]")
+    mix = "".join(f"[a{i}]" for i in range(len(partes)))
+    filtros.append(f"{mix}amix=inputs={len(partes)}:normalize=0,volume=1.6[v]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *entradas, "-filter_complex", ";".join(filtros),
+                    "-map", "[v]", "-ac", "2", str(voz)], check=True)
+    for p in partes:
+        p.unlink(missing_ok=True)
+    return voz, tempos
+
+
+def camada_linha(texto, w, h):
+    """Uma frase em letra de mão, branca, no meio da tela (como os vídeos de reflexão)."""
+    a = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(a)
+    tam = 86
+    while True:
+        f = ImageFont.truetype(str(FONTE_MAO), tam)
+        linhas = quebrar(texto, f, 900, d)
+        if len(linhas) <= 3 or tam <= 56:
+            break
+        tam -= 6
+    passo = int(tam * 1.15)
+    y = int(h * 0.47 - len(linhas) * passo / 2)
+    for ln in linhas:
+        lw = d.textlength(ln, font=f)
+        for dx, dy in ((3, 3), (2, 2)):
+            d.text(((w - lw) / 2 + dx, y + dy), ln, font=f, fill=(0, 0, 0, 170))
+        d.text(((w - lw) / 2, y), ln, font=f, fill=(255, 255, 255, 255))
+        y += passo
+    return a
+
+
+def camada_arroba(w, h):
+    a = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(a)
+    f = fonte(34, 600)
+    t = CFG["arroba"]
+    d.text(((w - d.textlength(t, font=f)) / 2, h - 170), t, font=f, fill=(255, 255, 255, 190))
+    return a
+
+
+def video_narrado(tema, linhas, fundo_mp4, destino):
+    """Vídeo 9:16 com filmagem real de clima (chuva, nuvens, neblina), frases aparecendo uma a uma
+    no ritmo da narração, voz marcante e trilha calma bem baixa."""
+    pasta = destino.parent
+    voz, tempos = narrar(linhas, pasta, destino.stem)
+    dur = min(60, tempos[-1][1] + 1.6)
+    trilha = destino.with_suffix(".trilha.wav")
+    musica(trilha, dur, destino.name)
+    pngs = []
+    for i, l in enumerate(linhas):
+        p = pasta / f"_l{i}_{destino.stem}.png"; camada_linha(l, W, H).save(p); pngs.append(p)
+    arroba = pasta / f"_arroba_{destino.stem}.png"; camada_arroba(W, H).save(arroba)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(fundo_mp4)]
+    for p in pngs + [arroba]:
+        cmd += ["-loop", "1", "-t", f"{dur:.2f}", "-i", str(p)]
+    cmd += ["-i", str(voz), "-i", str(trilha)]
+    f = [f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps=30,trim=0:{dur:.2f},"
+         f"setpts=PTS-STARTPTS,hue=s=0.55,eq=brightness=-0.10:contrast=1.05,format=rgba[b0]"]
+    ult = "b0"
+    for i, (a, b) in enumerate(tempos):
+        fim = (tempos[i + 1][0] - 0.05) if i + 1 < len(tempos) else dur - 0.6
+        f.append(f"[{i + 1}:v]format=rgba,fade=in:st={max(0, a - 0.15):.2f}:d=0.35:alpha=1,"
+                 f"fade=out:st={max(a, fim - 0.3):.2f}:d=0.3:alpha=1[t{i}]")
+        f.append(f"[{ult}][t{i}]overlay=0:0[b{i + 1}]")
+        ult = f"b{i + 1}"
+    k = len(pngs) + 1
+    f.append(f"[{ult}][{k}:v]overlay=0:0,fade=in:st=0:d=0.6,fade=out:st={dur - 0.7:.2f}:d=0.7,format=yuv420p[vout]")
+    f.append(f"[{k + 2}:a]volume=0.16[mus];[{k + 1}:a][mus]amix=inputs=2:normalize=0:duration=longest,"
+             f"afade=t=out:st={dur - 0.8:.2f}:d=0.8[aout]")
+    cmd += ["-filter_complex", ";".join(f), "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.2f}",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", "30", "-c:a", "aac", "-b:a", "192k",
+            "-movflags", "+faststart", str(destino)]
+    subprocess.run(cmd, check=True)
+    for p in pngs + [arroba, voz, trilha]:
+        p.unlink(missing_ok=True)
+    return destino
+
+
+def buscar_video_clima(st, destino):
+    """Filmagem real com clima de reflexão: chuva, nuvens, neblina, estrada à noite."""
+    if not PIXABAY_KEY:
+        raise RuntimeError("Sem chave do Pixabay")
+    termos = random.sample(VIDEOS_CLIMA, len(VIDEOS_CLIMA))
+    for termo in termos:
+        try:
+            hits = requests.get("https://pixabay.com/api/videos/", params={
+                "key": PIXABAY_KEY, "q": termo, "safesearch": "true", "per_page": 50, "order": "popular"}, timeout=30).json().get("hits", [])
+        except Exception as e:
+            log("Pixabay vídeos falhou:", e)
+            continue
+        boas = [h for h in hits if "v" + str(h["id"]) not in st["fotos"] and h.get("duration", 0) >= 8
+                and not (set(t.strip() for t in h.get("tags", "").lower().split(",")) & PROIBIDAS)]
+        if not boas:
+            continue
+        h = random.choice(boas[:20])
+        vs = h["videos"]
+        arq = next((vs[k] for k in ("large", "medium") if vs.get(k, {}).get("url") and vs[k].get("height", 0) >= 1080), None)
+        if not arq:
+            continue
+        destino.write_bytes(requests.get(arq["url"], timeout=120).content)
+        st["fotos"].append("v" + str(h["id"]))
+        log(f"Vídeo real (clima): '{termo}' (Pixabay {h['id']})")
+        return destino
+    raise RuntimeError("Nenhum vídeo de clima encontrado")
+
+
 # ---------------------------------------------------------------- Instagram e GitHub
 def ig(metodo, caminho, **params):
     params["access_token"] = TOKEN
@@ -462,6 +639,16 @@ def produzir(tipo, st, pasta, agora):
     frase, legenda = gemini_texto(tema, v, st)
     nome = f"{tipo}_{agora:%Y%m%d_%H%M}"
     if tipo in ("reels", "story_video"):
+        try:
+            linhas, leg_n = gemini_roteiro(tema, st)
+            bruto = buscar_video_clima(st, pasta / f"_bruto_{nome}.mp4")
+            arq = video_narrado(tema, linhas, bruto, pasta / f"{nome}.mp4")
+            bruto.unlink(missing_ok=True)
+            if leg_n:
+                legenda = leg_n
+            return arq, legenda + hashtags(), v
+        except Exception as e:
+            log("Vídeo narrado falhou, fazendo o vídeo simples:", e)
         bruto = buscar_video(tema, st, pasta / f"_bruto_{nome}.mp4")
         arq = video(tema, v, frase, bruto, pasta / f"{nome}.mp4")
         bruto.unlink(missing_ok=True)

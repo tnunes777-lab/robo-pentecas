@@ -1,23 +1,65 @@
 {
   "marca": "ESCOLHIDOREI",
   "arroba": "@escolhidorei",
-  "instagram_id": "PREENCHER",
+  "instagram_id": "17841457917526542",
   "fuso": "America/Sao_Paulo",
   "limite_seguro_por_dia": 48,
   "agenda": [
-    {"hora": "07:30", "tipo": "reels"},
-    {"hora": "08:00", "tipo": "story_imagem"},
-    {"hora": "09:30", "tipo": "story_video"},
-    {"hora": "11:00", "tipo": "story_imagem"},
-    {"hora": "12:00", "tipo": "feed"},
-    {"hora": "13:00", "tipo": "story_video"},
-    {"hora": "14:00", "tipo": "story_imagem"},
-    {"hora": "15:30", "tipo": "story_video"},
-    {"hora": "17:00", "tipo": "story_imagem"},
-    {"hora": "18:00", "tipo": "story_video"},
-    {"hora": "19:00", "tipo": "reels"},
-    {"hora": "20:00", "tipo": "story_imagem"},
-    {"hora": "20:30", "tipo": "story_video"},
-    {"hora": "21:00", "tipo": "feed"}
+    {
+      "hora": "07:30",
+      "tipo": "reels"
+    },
+    {
+      "hora": "08:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "hora": "09:30",
+      "tipo": "story_video"
+    },
+    {
+      "hora": "11:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "hora": "12:00",
+      "tipo": "feed"
+    },
+    {
+      "hora": "13:00",
+      "tipo": "story_video"
+    },
+    {
+      "hora": "14:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "hora": "15:30",
+      "tipo": "story_video"
+    },
+    {
+      "hora": "17:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "hora": "18:00",
+      "tipo": "story_video"
+    },
+    {
+      "hora": "19:00",
+      "tipo": "reels"
+    },
+    {
+      "hora": "20:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "hora": "20:30",
+      "tipo": "story_video"
+    },
+    {
+      "hora": "21:00",
+      "tipo": "feed"
+    }
   ]
 }

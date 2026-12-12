@@ -18,7 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Instalar
         run: |
-          pip install -q -r requirements.txt numpy
+          pip install -q -r requirements.txt numpy edge-tts
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Gerar amostras
         env:

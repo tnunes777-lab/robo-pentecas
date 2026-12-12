@@ -152,7 +152,7 @@ Não repita estas frases já usadas: {st['frases'][-20:]}"""
 
 
 def hashtags():
-    return "\n\n#palavradedeus #fé #gospel #deus #jesus #motivacaocrista #frasesdefe #escolhidorei"
+    return "\n\n#palavradedeus #fé #gospel #deus #jesus #motivacaocrista #frasesdefe #" + CFG["arroba"].lstrip("@").replace(".", "").replace("_", "")
 
 
 # ---------------------------------------------------------------- foto real
@@ -471,7 +471,19 @@ def produzir(tipo, st, pasta, agora):
     return arq, legenda + hashtags(), v
 
 
+def atualizar_arroba():
+    """Lê o @ atual direto do Instagram: se o nome do perfil mudar, os cards mudam sozinhos."""
+    try:
+        u = ig("GET", IG_ID, fields="username").get("username")
+        if u and CFG.get("arroba") != "@" + u:
+            log("Novo @ do perfil:", "@" + u)
+            CFG["arroba"] = "@" + u
+    except Exception as e:
+        log("Não consegui ler o @ do perfil:", e)
+
+
 def rodada():
+    atualizar_arroba()
     st = carregar_estado()
     agora = datetime.now(TZ)
     hoje = agora.date().isoformat()

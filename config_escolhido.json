@@ -64,10 +64,15 @@
   ],
   "avulsos": [
     {
-      "quando": "2026-12-12 20:16",
+      "quando": "2026-12-12 20:38",
       "tipo": "reels",
-      "arquivo": "cards_escolhido/teste/reels_20261212_2005.mp4",
-      "legenda": "A alegria do mundo acaba na primeira crise. 💭\nMas a alegria de Deus resiste a qualquer tempestade.\n\nVocê não precisa fingir que está tudo bem. Hoje, descanse na presença do Pai. 🙏\n\nSe essa palavra é pra você, comente \"Amém\" e marque alguém que precisa ouvir isso."
+      "arquivo": "cards_escolhido/reels_bara_1.mp4",
+      "partes": [
+        "cards_escolhido/reels_bara_1.mp4.part0",
+        "cards_escolhido/reels_bara_1.mp4.part1",
+        "cards_escolhido/reels_bara_1.mp4.part2"
+      ],
+      "legenda": "Olhe pra trás e veja o quão longe você já chegou. 🙏\nVocê passou por tanta coisa… e Deus nunca soltou a sua mão.\n\nVocê sempre conseguiu. E vai conseguir de novo.\n\nSe essa palavra é pra você, comente \"Amém\" e marque alguém que precisa ouvir isso."
     }
   ]
 }

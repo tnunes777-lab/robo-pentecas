@@ -690,7 +690,14 @@ def rodada():
             log("Limite do Instagram perto do fim; pulando")
             break
         try:
-            if slot.get("arquivo"):  # vídeo/imagem já pronto (ex.: amostra aprovada pelo Tiago)
+            if slot.get("partes"):  # vídeo do Tiago enviado em pedaços (o envio pelo navegador aceita arquivos pequenos)
+                arq = CARDS / slot["arquivo"].split("/")[-1]
+                with open(arq, "wb") as saida:
+                    for p in slot["partes"]:
+                        saida.write((BASE / p).read_bytes())
+                legenda = slot.get("legenda", "") + hashtags()
+                v = {"ref": arq.name}
+            elif slot.get("arquivo"):  # vídeo/imagem já pronto (ex.: amostra aprovada pelo Tiago)
                 arq, legenda = BASE / slot["arquivo"], slot.get("legenda", "") + hashtags()
                 v = {"ref": slot["arquivo"]}
             else:

@@ -909,8 +909,82 @@ def buscar_foto(n, formato, st):
             return _baixar_foto(cands[0], padrao, st)
     return None
 
+# ---------------------------------------------------------------- card preto (preto, branco e vermelho)
+
+PRETO = (0, 0, 0)
+BRANCO = (255, 255, 255)
+VERMELHO_FORTE = (220, 0, 0)
+
+
+def gerar_card_preto(n, formato, destino):
+    W, H = (1080, 1920) if formato == "story" else (1080, 1350)
+    story = formato == "story"
+    cat = CATS[n["categoria"]]
+    img = Image.new("RGB", (W, H), PRETO)
+    d = ImageDraw.Draw(img)
+    M = 80
+    larg = W - 2 * M
+
+    # topo: marca em branco + traço vermelho
+    ty = 150 if story else 70
+    fm = fonte(42, "Black")
+    d.text((M, ty), CFG["marca"], font=fm, fill=BRANCO)
+    d.rectangle([M, ty + 62, M + 110, ty + 70], fill=VERMELHO_FORTE)
+    fd = fonte(30, "SemiBold")
+    data = datetime.now(TZ).strftime("%d.%m.%Y")
+    d.text((W - M - d.textlength(data, font=fd), ty + 8), data, font=fd, fill=BRANCO)
+
+    # medidas do bloco central
+    ft, ls, tam = caber(d, n["titulo"], larg - 40, 6 if story else 5, 92 if story else 78, 50, "ExtraBold")
+    lh = int(tam * 1.16)
+    lr, tr, fr = [], 0, None
+    if n.get("resumo"):
+        fr, lr, tr = caber(d, n["resumo"], larg - 40, 4 if story else 3, 42, 32, "Medium")
+    alt_t = len(ls) * lh
+    alt_r = ((40 + len(lr) * int(tr * 1.38)) if lr else 0) + (70 if n.get("fonte_exibir") else 0)
+    alt = 64 + 50 + alt_t + alt_r
+    topo_util, base_util = ty + 110, H - (230 if story else 170)
+    y = topo_util + max(0, (base_util - topo_util - alt) // 2)
+
+    # selo vermelho
+    fs = fonte(34, "Black")
+    rotulo = "URGENTE" if n.get("impacto", 0) >= 7 else cat["nome"]
+    ws = d.textlength(rotulo, font=fs)
+    d.rectangle([M, y, M + ws + 48, y + 64], fill=VERMELHO_FORTE)
+    d.text((M + 24, y + 12), rotulo, font=fs, fill=BRANCO)
+    y += 64 + 50
+
+    # barra vermelha à esquerda da manchete
+    d.rectangle([M, y + 6, M + 12, y + alt_t - int(tam * 0.2)], fill=VERMELHO_FORTE)
+    for l in ls:
+        d.text((M + 40, y), l, font=ft, fill=BRANCO)
+        y += lh
+    if lr:
+        y += 40
+        for l in lr:
+            d.text((M + 40, y), l, font=fr, fill=BRANCO)
+            y += int(tr * 1.38)
+    if n.get("fonte_exibir"):
+        ff = fonte(30, "SemiBold")
+        d.text((M + 40, y + 28), "Fonte: " + n["fonte_exibir"], font=ff, fill=BRANCO)
+
+    # rodapé: linha vermelha, siga e fonte
+    by = H - (200 if story else 140)
+    d.rectangle([M, by, W - M, by + 6], fill=VERMELHO_FORTE)
+    fb = fonte(36, "Black")
+    txt = "SIGA " + CFG.get("arroba", "@ospentecasoficial").upper()
+    d.text((M, by + 34), txt, font=fb, fill=BRANCO)
+
+    img.save(destino, "JPEG", quality=95)
+    return destino
+
 
 def montar_card(n, formato, destino, st):
+    """Card só de texto: fundo preto, letra branca e detalhes vermelhos (sem foto)."""
+    return gerar_card_preto(n, formato, destino)
+
+
+def montar_card_com_foto(n, formato, destino, st):
     """Tenta o card com foto; se não der, usa o card neon."""
     foto = buscar_foto(n, formato, st)
     if foto:

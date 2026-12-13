@@ -14,11 +14,14 @@ import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 BASE = Path(__file__).parent
-CFG = json.loads((BASE / "config_escolhido.json").read_text(encoding="utf-8"))
+PERFIL = os.getenv("PERFIL", "escolhido") or "escolhido"
+# escolhido = @bara_haja_luz (arquivos *_escolhido); pentecas = @ospentecasoficial (arquivos *_pentecas_palavra)
+SUF = "escolhido" if PERFIL == "escolhido" else f"{PERFIL}_palavra"
+CFG = json.loads((BASE / f"config_{SUF}.json").read_text(encoding="utf-8"))
 VERSOS = json.loads((BASE / "versiculos.json").read_text(encoding="utf-8"))
 TZ = ZoneInfo(CFG["fuso"])
-STATE_FILE = BASE / "estado_escolhido.json"
-CARDS = BASE / "cards_escolhido"
+STATE_FILE = BASE / f"estado_{SUF}.json"
+CARDS = BASE / f"cards_{SUF}"
 CARDS.mkdir(exist_ok=True)
 FONTE = BASE / "fonts" / "Montserrat.ttf"
 GRAPH = "https://graph.facebook.com/v21.0"
@@ -72,6 +75,12 @@ FRASES = {
                    "Hoje Deus te liberta do medo, da culpa e da ansiedade."],
 }
 
+# cada perfil pode trocar os temas, frases e fotos pelo config
+TEMAS = CFG.get("temas", TEMAS)
+TITULOS.update(CFG.get("titulos", {}))
+FOTOS.update(CFG.get("fotos", {}))
+FRASES.update(CFG.get("frases", {}))
+
 
 def log(*a):
     print(datetime.now(TZ).strftime("%H:%M:%S"), *a, flush=True)
@@ -103,7 +112,8 @@ def escolher_tema(st):
 
 
 def escolher_verso(st, tema):
-    do_tema = [v for v in VERSOS if v.get("grupo") == tema] or VERSOS
+    grupos = CFG.get("grupo_verso", {}).get(tema, [tema])
+    do_tema = [v for v in VERSOS if v.get("grupo") in grupos] or VERSOS
     livres = [v for v in do_tema if v["ref"] not in st["refs"]] or do_tema
     v = random.choice(livres)
     st["refs"].append(v["ref"])
@@ -114,7 +124,7 @@ def gemini_texto(tema, v, st):
     """Frase motivacional de fé (texto principal do post) + legenda, escritas pelo Gemini.
     Se falhar, usa as frases reserva do tema."""
     if GEMINI_KEY:
-        prompt = f"""Você escreve para o Instagram gospel @escolhidorei (bio: "Deus tem uma palavra pra você"), com 195 mil seguidores.
+        prompt = f"""Você escreve para o Instagram gospel {CFG['arroba']} ({CFG.get('descricao', 'palavra de Deus e motivação cristã')}).
 Tema deste post: {tema.upper()}. Versículo de apoio: {v['ref']} — "{v['texto']}".
 Responda SÓ um JSON, em português do Brasil, com acentos corretos:
 - "frase": uma frase MOTIVACIONAL de fé sobre {tema}, forte e marcante, falando direto com a pessoa (você/te),
@@ -386,7 +396,7 @@ ROTEIROS = [
 def gemini_roteiro(tema, st):
     """Roteiro curto e emocionante (5 a 7 frases curtas) para narração + legenda."""
     if GEMINI_KEY:
-        prompt = f"""Você escreve roteiros de vídeos curtos de reflexão cristã para o Instagram {CFG['arroba']} (195 mil seguidores).
+        prompt = f"""Você escreve roteiros de vídeos curtos de reflexão cristã para o Instagram {CFG['arroba']} ({CFG.get('descricao', 'palavra de Deus e motivação cristã')}).
 Tema: {tema}. Estilo: frases curtas, fortes e emocionantes, falando direto com a pessoa (você), como uma pregação curta
 em tom de desabafo e esperança. Exemplo de ritmo: "Deus não tá dizendo que vai ser fácil." / "Ele tá dizendo que você não vai sozinho."
 Responda SÓ um JSON em português do Brasil, com acentos corretos:

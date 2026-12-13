@@ -1,0 +1,215 @@
+{
+  "marca": "OS PENTECAS",
+  "arroba": "@ospentecasoficial",
+  "instagram_id": "17841406296355993",
+  "fuso": "America/Sao_Paulo",
+  "limite_seguro_por_dia": 48,
+  "descricao": "palavras de motivação, libertação, conquista, vitória e superação com fé em Deus",
+  "agenda": [
+    {
+      "hora": "08:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "hora": "09:30",
+      "tipo": "story_video"
+    },
+    {
+      "hora": "11:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "hora": "13:00",
+      "tipo": "story_video"
+    },
+    {
+      "hora": "14:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "hora": "15:30",
+      "tipo": "story_video"
+    },
+    {
+      "hora": "17:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "hora": "18:00",
+      "tipo": "story_video"
+    },
+    {
+      "hora": "20:00",
+      "tipo": "story_imagem"
+    },
+    {
+      "hora": "20:30",
+      "tipo": "story_video"
+    }
+  ],
+  "temas": [
+    "motivação",
+    "libertação",
+    "conquista",
+    "vitória",
+    "superação"
+  ],
+  "titulos": {
+    "motivação": "MOTIVAÇÃO",
+    "libertação": "LIBERTAÇÃO",
+    "conquista": "CONQUISTA",
+    "vitória": "VITÓRIA",
+    "superação": "SUPERAÇÃO"
+  },
+  "grupo_verso": {
+    "motivação": [
+      "fé",
+      "força"
+    ],
+    "libertação": [
+      "libertação"
+    ],
+    "conquista": [
+      "prosperidade",
+      "força"
+    ],
+    "vitória": [
+      "força",
+      "fé"
+    ],
+    "superação": [
+      "força",
+      "alegria"
+    ]
+  },
+  "fotos": {
+    "motivação": [
+      "sunrise mountains",
+      "road horizon sunrise",
+      "light rays clouds",
+      "mountain peak sunrise"
+    ],
+    "libertação": [
+      "open sky clouds",
+      "bird flying sky",
+      "sea horizon sunrise",
+      "broken chain"
+    ],
+    "conquista": [
+      "mountain summit",
+      "eagle flying sky",
+      "golden field sunlight",
+      "mountain peak clouds"
+    ],
+    "vitória": [
+      "sunrise over mountains",
+      "lion rock sunset",
+      "light through storm clouds",
+      "rainbow sky"
+    ],
+    "superação": [
+      "storm clouds sunlight",
+      "waterfall rocks",
+      "tree on cliff",
+      "rough sea waves"
+    ]
+  },
+  "frases": {
+    "motivação": [
+      "Levanta. Deus ainda não terminou de escrever a sua história.",
+      "Um passo de cada vez. Deus vai na sua frente.",
+      "Não desista no meio do caminho. A promessa está lá na frente.",
+      "Quem anda com Deus nunca anda sem direção.",
+      "Hoje é um bom dia para recomeçar com Deus."
+    ],
+    "libertação": [
+      "Toda corrente que te prendia está sendo quebrada em nome de Jesus.",
+      "O seu passado não define o seu futuro. Em Cristo você é livre.",
+      "Onde está o Espírito do Senhor, aí há liberdade.",
+      "Deus te tira do lugar que tentou te prender.",
+      "Hoje Deus te liberta do medo, da culpa e da ansiedade."
+    ],
+    "conquista": [
+      "O que Deus prometeu, Ele vai cumprir na sua vida.",
+      "Deus vai abrir portas que nenhum homem pode fechar.",
+      "A terra que você pisar, Deus já te entregou.",
+      "Cada lágrima de hoje vai virar conquista amanhã.",
+      "Não é sorte. É Deus honrando a sua fé."
+    ],
+    "vitória": [
+      "A batalha é do Senhor, e a vitória é sua.",
+      "Quem luta com Deus do lado já entra vencendo.",
+      "Você não nasceu para perder. Nasceu para vencer em Cristo.",
+      "O inimigo planejou a sua queda, Deus preparou a sua vitória.",
+      "Em Deus, nós somos mais que vencedores."
+    ],
+    "superação": [
+      "O que tentou te derrubar vai virar o seu testemunho.",
+      "Você caiu, mas Deus te levantou mais forte.",
+      "Cada luta te preparou para o que vem agora.",
+      "Pode doer, mas não vai te destruir. Deus está com você.",
+      "Você já superou tanta coisa. Deus vai te levar mais longe."
+    ]
+  },
+  "avulsos": [
+    {
+      "quando": "2026-12-13 19:30",
+      "tipo": "reels",
+      "arquivo": "cards_pentecas_palavra/reels_pentecas_2.mp4",
+      "partes": [
+        "cards_escolhido/reels_bara_2.mp4.part0",
+        "cards_escolhido/reels_bara_2.mp4.part1",
+        "cards_escolhido/reels_bara_2.mp4.part2"
+      ],
+      "legenda": "E se der certo? 🙏\nVocê passa tanto tempo se perguntando \"e se der errado\" que esquece de imaginar o que Deus pode fazer quando você dá mais um passo.\n\nA sua vitória pode estar mais perto do que você imagina.\n\n\"Entrega o teu caminho ao Senhor, confia nele, e ele tudo fará.\" (Salmos 37:5)\n\nComente \"Amém\" se você vai dar esse passo hoje."
+    },
+    {
+      "quando": "2026-12-13 20:45",
+      "tipo": "reels",
+      "arquivo": "cards_pentecas_palavra/reels_pentecas_4.mp4",
+      "partes": [
+        "cards_escolhido/reels_bara_4.mp4.part0",
+        "cards_escolhido/reels_bara_4.mp4.part1"
+      ],
+      "legenda": "A minha única competição é com quem eu vejo no espelho. 💪\nNão estou aqui para provar nada a ninguém, só para ser hoje melhor do que fui ontem.\n\n\"Não vos conformeis com este mundo, mas transformai-vos pela renovação do vosso entendimento.\" (Romanos 12:2)\n\nMarque alguém que precisa ler isso hoje."
+    },
+    {
+      "quando": "2026-12-13 21:30",
+      "tipo": "reels",
+      "arquivo": "cards_pentecas_palavra/reels_pentecas_6.mp4",
+      "partes": [
+        "cards_escolhido/reels_bara_6.mp4.part0",
+        "cards_escolhido/reels_bara_6.mp4.part1"
+      ],
+      "legenda": "Foco. Consistência. Propósito. 🙏\nNão troque a sua constância por um momento de cansaço. Mesmo em silêncio, Deus está construindo algo em você.\n\n\"E não nos cansemos de fazer o bem, porque a seu tempo ceifaremos, se não houvermos desfalecido.\" (Gálatas 6:9)\n\nComente \"Amém\" se você vai continuar firme."
+    },
+    {
+      "quando": "2026-12-14 10:00",
+      "tipo": "reels",
+      "arquivo": "cards_pentecas_palavra/reels_pentecas_3.mp4",
+      "partes": [
+        "cards_escolhido/reels_bara_3.mp4.part0",
+        "cards_escolhido/reels_bara_3.mp4.part1"
+      ],
+      "legenda": "O tempo aqui passa rápido demais. ⏳\nViva hoje com os olhos na eternidade, porque é lá que está o que realmente importa.\n\n\"Ensina-nos a contar os nossos dias, de tal maneira que alcancemos corações sábios.\" (Salmos 90:12)\n\nSe essa palavra falou com você, comente \"Amém\"."
+    },
+    {
+      "quando": "2026-12-14 15:00",
+      "tipo": "reels",
+      "arquivo": "cards_pentecas_palavra/reels_pentecas_5.mp4",
+      "partes": [
+        "cards_escolhido/reels_bara_5.mp4.part0"
+      ],
+      "legenda": "Tudo acontece no tempo de Deus. 🙏\nO que for pra ser, vai ser. A gente só dobra o joelho, confia e espera. E quando acontece, você entende que Ele nunca se atrasou.\n\n\"Tudo tem o seu tempo determinado, e há tempo para todo o propósito debaixo do céu.\" (Eclesiastes 3:1)\n\nMarque alguém que está esperando a resposta de Deus."
+    },
+    {
+      "quando": "2026-12-14 19:30",
+      "tipo": "reels",
+      "arquivo": "cards_pentecas_palavra/reels_pentecas_7.mp4",
+      "partes": [
+        "cards_escolhido/reels_bara_7.mp4.part0"
+      ],
+      "legenda": "Deus diz que você é forte. 💪\nSe esforce, não desista: o seu esforço, nas mãos de Deus, vai dar certo.\n\n\"Esforça-te, e tem bom ânimo; não temas, nem te espantes, porque o Senhor teu Deus é contigo por onde quer que andares.\" (Josué 1:9)\n\nComente \"Eu sou forte\" se você recebe essa palavra."
+    }
+  ]
+}

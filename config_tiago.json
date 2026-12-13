@@ -14,18 +14,8 @@
   "limite_seguro_por_dia": 48,
   "max_stories_por_dia": 34,
   "feed_horarios": {
-    "7": "geopolitica",
-    "8": "cristao",
-    "10": "geopolitica",
-    "11": "cristao",
     "12": "geopolitica",
-    "13": "cristao",
-    "15": "geopolitica",
-    "17": "cristao",
-    "18": "geopolitica",
-    "19": "cristao",
-    "20": "geopolitica",
-    "21": "cristao"
+    "19": "cristao"
   },
   "hashtags": {
     "geopolitica": "#geopolitica #noticias #mundo #profecia",
@@ -50,7 +40,7 @@
   ],
   "portas_abertas": {
     "hora_story": 14,
-    "hora_feed": 16
+    "hora_feed": 99
   },
   "arroba": "@tiagonunesmoficial",
   "faixa": [

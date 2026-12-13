@@ -13,10 +13,7 @@
   "stories_fim_hora": 20,
   "limite_seguro_por_dia": 48,
   "max_stories_por_dia": 34,
-  "feed_horarios": {
-    "12": "geopolitica",
-    "19": "cristao"
-  },
+  "feed_horarios": {},
   "hashtags": {
     "geopolitica": "#geopolitica #noticias #mundo #profecia",
     "cristao": "#cristaos #igreja #evangelho #fe",

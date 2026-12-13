@@ -1,59 +1,12 @@
-name: Robo Pentecas
+name: Robo Pentecas (noticias - desligado)
 
-# O robô fica ligado em turnos de ~5h30, fazendo uma rodada a cada 30 min.
-# No fim do turno ele chama o próximo sozinho. Os horários abaixo são só reserva,
-# caso a corrente pare (o GitHub costuma atrasar ou pular agendamentos).
+# Desligado em 13/12/2026: o Os Pentecas agora usa o robô de palavras e vídeos
+# (robo-pentecas-palavra.yml). Para voltar as notícias, restaure a versão anterior deste arquivo.
 on:
-  schedule:
-    - cron: "15 */2 * * *"
   workflow_dispatch: {}
 
-permissions:
-  contents: write
-  actions: write
-
-concurrency:
-  group: robo-pentecas
-  cancel-in-progress: false
-
 jobs:
-  rodada:
+  desligado:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Instalar
-        run: pip install -q -r requirements.txt
-
-      - name: Configurar git
-        run: |
-          git config user.name "robo-pentecas"
-          git config user.email "robo-pentecas@users.noreply.github.com"
-
-      - name: Rodar o robô
-        env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-        run: python robo.py --continuo 325
-
-      - name: Salvar estado
-        if: always()
-        run: |
-          git rebase --abort 2>/dev/null || true
-          git checkout -q main 2>/dev/null || true
-          git add -A estado.json cards || true
-          git commit -q -m "estado" || true
-          git pull -q --rebase -X theirs origin main || true
-          git push -q origin HEAD:main || true
-
-      - name: Chamar o próximo turno
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run robo.yml --ref main -R ${{ github.repository }}
+      - run: echo "Robô de notícias do Os Pentecas desligado."

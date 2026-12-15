@@ -12,7 +12,7 @@
   "stories_inicio_hora": 7,
   "stories_fim_hora": 20,
   "limite_seguro_por_dia": 48,
-  "max_stories_por_dia": 34,
+  "max_stories_por_dia": 3,
   "feed_horarios": {},
   "hashtags": {
     "geopolitica": "#geopolitica #noticias #mundo #profecia",
@@ -23,7 +23,7 @@
     "mercado": "#mercadofinanceiro #economia #bolsa #dolar"
   },
   "data_inicio": "2026-12-07",
-  "stories_primeira_semana": 15,
+  "stories_primeira_semana": 3,
   "rss_noticias": [
     {
       "url": "https://noticiabrasil.net.br/export/rss2/archive/index.xml",
@@ -36,7 +36,7 @@
     }
   ],
   "portas_abertas": {
-    "hora_story": 14,
+    "hora_story": 99,
     "hora_feed": 99
   },
   "arroba": "@tiagonunesmoficial",
@@ -91,8 +91,6 @@
     }
   ],
   "mercado_horas": [
-    9,
-    13,
-    17
+    13
   ]
 }

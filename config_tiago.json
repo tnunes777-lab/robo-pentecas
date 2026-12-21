@@ -92,5 +92,9 @@
   ],
   "mercado_horas": [
     13
-  ]
+  ],
+  "livro": {
+    "hora": 19,
+    "arquivo": "frases_livro.json"
+  }
 }

@@ -9,7 +9,7 @@ Uso:
   python robo.py             -> rodada normal (1 story + feed se for horário)
   python robo.py --teste     -> só gera os cards em cards/teste, não posta
 """
-import json, os, re, sys, time, hashlib, subprocess, textwrap
+import json, os, random, re, sys, time, hashlib, subprocess, textwrap
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -40,6 +40,7 @@ CATS = {
     "cristao": {"nome": "MUNDO CRISTÃO", "cor": (212, 160, 23)},
     "profecia": {"nome": "SINAIS DOS TEMPOS", "cor": (192, 57, 43)},
     "mercado": {"nome": "MERCADO FINANCEIRO", "cor": (22, 160, 133)},
+    "livro": {"nome": "LIVRO O ANTICRISTO", "cor": (220, 0, 0)},
 }
 
 MERCADO_CHAVES = ["ibovespa", "dólar", "dolar", "bolsa", "wall street", "fed ", "federal reserve", "juros", "selic",
@@ -1297,6 +1298,30 @@ def rodada(teste=False):
                 usados += 1
             except Exception as e:
                 log("Erro Portas Abertas", tipo, e)
+
+    # ---- LIVRO: 1 story por dia com uma frase do livro O Anticristo (sem repetir)
+    lv = CFG.get("livro")
+    if lv and agora.hour >= lv.get("hora", 19) and st.get("livro_dia") != hoje and usados < limite:
+        try:
+            frases = json.loads((BASE / lv.get("arquivo", "frases_livro.json")).read_text(encoding="utf-8"))
+            usadas = st.setdefault("livro_usadas", [])
+            livres = [k for k in range(len(frases)) if k not in usadas]
+            if not livres:
+                usadas.clear()
+                livres = list(range(len(frases)))
+            k = random.choice(livres)
+            n = {"titulo": "“" + frases[k] + "”", "categoria": "livro", "impacto": 0,
+                 "resumo": lv.get("rodape", "Trecho do livro O Anticristo, de Tiago Nunes. Garanta o seu: link na bio.")}
+            caminho = CARDS / f"livro_{agora:%Y%m%d_%H%M}.jpg"
+            gerar_card_preto(n, "story", caminho)
+            url = subir_imagem(caminho)
+            pid = publicar(url, "story")
+            log("LIVRO story publicado:", pid, frases[k][:60])
+            usadas.append(k)
+            st["livro_dia"] = hoje
+            usados += 1
+        except Exception as e:
+            log("Erro no story do livro:", e)
 
     # ---- STORY
     h = agora.hour

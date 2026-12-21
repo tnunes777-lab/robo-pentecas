@@ -575,7 +575,10 @@ def uso_do_dia():
         return 0
 
 
-def publicar(url, tipo, legenda=""):
+NARRADOS = set()  # vídeos com voz feita por IA: recebem o rótulo "Informações de IA" do Instagram
+
+
+def publicar(url, tipo, legenda="", ia=False):
     eh_video = url.endswith(".mp4")
     p = {"video_url": url} if eh_video else {"image_url": url}
     if tipo.startswith("story"):
@@ -584,7 +587,16 @@ def publicar(url, tipo, legenda=""):
         p.update(media_type="REELS", share_to_feed="true", caption=legenda)
     else:
         p["caption"] = legenda
-    cid = ig("POST", f"{IG_ID}/media", **p)["id"]
+    if ia:
+        p["is_ai_generated"] = "true"  # regra da Meta: voz realista feita por IA precisa do rótulo
+    try:
+        cid = ig("POST", f"{IG_ID}/media", **p)["id"]
+    except Exception as e:
+        if not ia:
+            raise
+        log("Instagram não aceitou o rótulo de IA neste formato, postando sem ele:", e)
+        p.pop("is_ai_generated", None)
+        cid = ig("POST", f"{IG_ID}/media", **p)["id"]
     for _ in range(60 if eh_video else 20):
         s = ig("GET", cid, fields="status_code").get("status_code")
         if s == "FINISHED":
@@ -653,6 +665,7 @@ def produzir(tipo, st, pasta, agora):
             linhas, leg_n = gemini_roteiro(tema, st)
             bruto = buscar_video_clima(st, pasta / f"_bruto_{nome}.mp4")
             arq = video_narrado(tema, linhas, bruto, pasta / f"{nome}.mp4")
+            NARRADOS.add(arq.name)
             bruto.unlink(missing_ok=True)
             if leg_n:
                 legenda = leg_n
@@ -713,7 +726,7 @@ def rodada():
             else:
                 arq, legenda, v = produzir(slot["tipo"], st, CARDS, agora)
             url = subir(arq)
-            pid = publicar(url, slot["tipo"], legenda)
+            pid = publicar(url, slot["tipo"], legenda, ia=arq.name in NARRADOS or bool(slot.get("ia")))
             log(f"{slot['tipo'].upper()} publicado: {pid} {v['ref']}")
             feitos.append(chave)
         except Exception as e:
